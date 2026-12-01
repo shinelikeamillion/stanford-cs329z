@@ -18,7 +18,7 @@
     "check": "npm run lint && npm run build"
   },
   "devDependencies": {
-    "markdownlint-cli2": "^0.24.1",
+    "markdownlint-cli2": "^0.24.2",
     "mermaid": "^11",
     "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
