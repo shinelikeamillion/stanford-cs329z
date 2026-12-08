@@ -37,8 +37,8 @@ title: 课程大纲与日程
 | 讲次 | 日期（PT） | 主题 | 官方材料 | 笔记 |
 | --- | --- | --- | --- | --- |
 | [L01](./lectures/lecture-01.md) | 9/23 三 | Introduction：What Are Agentic Systems? | 课件、视频 | 完成 |
-| [L02](./lectures/lecture-02.md) | 9/28 一 | LLMs for Builders | 课件、视频 | 占位 |
-| [L03](./lectures/lecture-03.md) | 9/30 三 | Retrieval-Augmented Generation (RAG) | 课件、视频 | 占位 |
+| [L02](./lectures/lecture-02.md) | 9/28 一 | LLMs for Builders | 课件、视频 | 完成 |
+| [L03](./lectures/lecture-03.md) | 9/30 三 | Retrieval-Augmented Generation (RAG) | 课件、视频 | 完成 |
 | [L04](./lectures/lecture-04.md) | 10/5 一 | Tool Use & Function Calling | 课件、视频 | 占位 |
 | [L05](./lectures/lecture-05.md) | 10/7 三 | Frameworks & Orchestration | 课件、视频、代码 | 占位 |
 | [L06](./lectures/lecture-06.md) | 10/12 一 | Agent Design Patterns & Scaffolds | 课件 | 占位 |
