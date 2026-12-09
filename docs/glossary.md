@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L08）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L09）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -24,10 +24,12 @@ title: 术语表
 | AST sub-tree matching | AST 子树匹配 | 把生成的 API 调用解析成语法树，检查是否是 API 库中某个调用的子树；对不上即为幻觉（Gorilla） | [L04](./lectures/lecture-04.md) |
 | Attention（self-attention） | 自注意力 | 每个 token 用 Q 匹配（因果 mask 内的）K，按 softmax 权重汇总 V | [L02](./lectures/lecture-02.md) |
 | AutoGen | AutoGen | 把多 agent 协作组织成对话模式（顺序、嵌套、群聊、层级）的框架 | [L08](./lectures/lecture-08.md) |
+| Autoresearch | 自动研究 | 让 agent 在仓库里循环提出改动、跑实验、保留变好的、回滚变差的并记录发现 | [L09](./lectures/lecture-09.md) |
 | Beam search | 束搜索 | 同时保留若干条得分最高的候选序列并逐步扩展的解码策略 | [L02](./lectures/lecture-02.md) |
 | BFCL（Berkeley Function-Calling Leaderboard） | 伯克利函数调用排行榜 | 用 AST 离线、真实执行、多轮状态三种方式评测工具调用，并测相关性检测 | [L04](./lectures/lecture-04.md) |
 | Bi-encoder | 双塔编码器 | 问题和段落分别编码成向量再比较，段落向量可离线预计算，用于检索 | [L03](./lectures/lecture-03.md) |
 | BM25 | — | 基于词重叠的稀疏检索打分：结合 IDF、饱和的词频和文档长度归一化；擅长精确词项，怕改写 | [L03](./lectures/lecture-03.md) |
+| Bootstrapped few-shot | 自举示例 | 让程序自己跑训练样本，只把通过指标的轨迹留作 few-shot 示例 | [L09](./lectures/lecture-09.md) |
 | Causal mask | 因果掩码 | 让每个位置只能看到它之前的 token，是 decoder-only 逐 token 生成的前提 | [L02](./lectures/lecture-02.md) |
 | Chain-of-Thought（CoT） | 思维链 | 让模型先写出中间推理步骤再作答的提示方法 | [L01](./lectures/lecture-01.md) |
 | Chunking | 切块 | 把长文档切成检索的基本单位；块太小缺上下文，太大混合多个主题，常用 10–20% 重叠 | [L03](./lectures/lecture-03.md) |
@@ -48,6 +50,7 @@ title: 术语表
 | CRITIC | — | 给验证器接上搜索、代码解释器等外部工具，让模型借助工具反馈自我纠正 | [L06](./lectures/lecture-06.md) |
 | Cross-encoder | 交叉编码器 | 把问题和段落拼接后一起编码、全注意力交互；准确但慢，只适合对短名单重排 | [L03](./lectures/lecture-03.md) |
 | Cross-entropy loss | 交叉熵损失 | 对真实下一 token 取 −log 概率，语言模型预训练的损失 | [L02](./lectures/lecture-02.md) |
+| Darwin Gödel Machine (DGM) | 达尔文哥德尔机 | agent 修改自身代码，并从存档中按表现和子代数挑父代做开放式进化 | [L09](./lectures/lecture-09.md) |
 | Decode | 解码阶段 | 逐 token 生成，每步复用 KV cache，受显存带宽限制 | [L02](./lectures/lecture-02.md) |
 | Decoder-only Transformer | 仅解码器 Transformer | 嵌入加位置信息，经 N 个（因果自注意力 + 前馈）块，再接 LM head；现代 LLM 的主流结构 | [L02](./lectures/lecture-02.md) |
 | DPR（Dense Passage Retrieval） | 稠密段落检索 | 两个 BERT 分别编码问题和段落，用内积打分，以对比损失训练 | [L03](./lectures/lecture-03.md) |
@@ -61,12 +64,15 @@ title: 术语表
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
 | Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
+| GAE | 广义优势估计 | PPO 中结合价值模型估计每个 token 的优势 | [L09](./lectures/lecture-09.md) |
 | Generative Agents | 生成式智能体 | 用记忆流、按近因 / 重要性 / 相关性检索、反思与规划模拟可信人类行为的 agent 架构 | [L07](./lectures/lecture-07.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
+| Global entropy (GlobalE) | 全局熵 | Lu et al. 用探测集上预测标签分布的熵来挑选 few-shot 示例顺序 | [L09](./lectures/lecture-09.md) |
 | G-Memory | G-Memory | 为多 agent 系统设计的三层图记忆：洞见图、查询图、交互图 | [L08](./lectures/lecture-08.md) |
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
+| GRPO | 组相对策略优化 | 去掉价值模型的 RL 算法：对同一 prompt 采样一组输出，用组内奖励的 z 分数作优势 | [L09](./lectures/lecture-09.md) |
 | Handoff | 交接 | 把控制权和相关上下文交给另一个 agent，由它接着与用户交互 | [L08](./lectures/lecture-08.md) |
 | HarnessTax | — | 同一个模型换不同 harness 时成功率与成本的差异 | [L05](./lectures/lecture-05.md) |
 | Hit@k / Failed@k | 命中率 / 失败率 | top k 中至少有一篇相关段落的问题比例 / 一篇都没有的问题比例，两者之和为 1 | [L03](./lectures/lecture-03.md) |
@@ -99,6 +105,7 @@ title: 术语表
 | MetaGPT | MetaGPT | 按软件公司 SOP 分角色、通过共享消息池协作的多 agent 框架 | [L08](./lectures/lecture-08.md) |
 | Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
+| MIPROv2 | MIPROv2 | DSPy 优化器：自举示例、有依据地提议指令、用贝叶斯代理模型搜索组合 | [L09](./lectures/lecture-09.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
 | Multi-agent debate | 多智能体辩论 | 多个模型实例互相给出并修改答案，以提高推理正确性 | [L01](./lectures/lecture-01.md) |
 | Multi-agent system (MAS) | 多智能体系统 | 多个 agent 为共同任务协作的系统；设计时要考虑编排、通信、协调 | [L08](./lectures/lecture-08.md) |
@@ -109,17 +116,21 @@ title: 术语表
 | Observability | 可观测性 | 记录模型调用、工具调用、状态变化和错误，用于调试与监控（MLflow、LangSmith、Langfuse） | [L05](./lectures/lecture-05.md) |
 | Observation masking | 观察遮蔽 | 直接截断或隐藏旧的工具输出，而不是用 LLM 摘要来压缩上下文 | [L06](./lectures/lecture-06.md) |
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
+| On-policy distillation | 在线策略蒸馏 | 学生自己采样，教师对每个 token 打分（反向 KL），兼具 on-policy 和密集信号 | [L09](./lectures/lecture-09.md) |
+| OPRO | OPRO | 把历史指令及其得分交给 LLM，让它写出新指令的优化方法 | [L09](./lectures/lecture-09.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
 | Over-personalization | 过度个性化 | 模型过于急切地使用记忆中的偏好，在不相关的场合硬套 | [L07](./lectures/lecture-07.md) |
 | Parallelization（sectioning / voting） | 并行化（分段 / 投票） | 独立子任务并行处理，或同一输入多次处理后聚合 | [L06](./lectures/lecture-06.md) |
 | Parametric memory | 参数记忆 | 写在模型权重里的知识与技能，靠预训练或微调更新；与放进上下文的记忆相对 | [L07](./lectures/lecture-07.md) |
+| Pareto frontier | 帕累托前沿 | 不被任何其他候选在所有任务上同时超过的候选集合；GEPA 用它保留多样候选 | [L09](./lectures/lecture-09.md) |
 | pass@k | — | k 次尝试里至少一次成功的概率，衡量能力上限 | [L04](./lectures/lecture-04.md) |
 | pass^k | — | k 次独立尝试全部成功的概率，衡量可靠性；与 “至少一次成功” 的 pass@k 相对 | [L04](./lectures/lecture-04.md) |
 | Persistent event log | 持久事件日志 | 只追加的事件记录，每次调用 LLM 时从中重建输入（如 OpenHands） | [L06](./lectures/lecture-06.md) |
 | PersonaMem | — | 用户偏好随时间演化的多会话个性化记忆基准（多选题） | [L07](./lectures/lecture-07.md) |
 | Planning & Reasoning | 规划与推理 | agent 中更新自身内部状态的思考部分 | [L01](./lectures/lecture-01.md) |
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
+| PPO | 近端策略优化 | 需要策略、参考、奖励、价值四个模型的 RL 算法，用 GAE 估计逐 token 优势 | [L09](./lectures/lecture-09.md) |
 | Prefill | 预填充阶段 | 一次性并行处理整个 prompt 并写入 KV cache，偏算力受限 | [L02](./lectures/lecture-02.md) |
 | Procedural memory | 程序性记忆 | 存储技能的记忆，例如 Voyager 的代码技能库 | [L01](./lectures/lecture-01.md) |
 | Progressive disclosure | 渐进披露 | 工具和说明在需要时才放进上下文，如 skill 文件 | [L06](./lectures/lecture-06.md) |
@@ -148,9 +159,11 @@ title: 术语表
 | Self-Consistency（SC） | 自洽性 | 采样多条 CoT 推理路径，选最一致的最终答案 | [L01](./lectures/lecture-01.md) |
 | Self-RAG | 自我反思式 RAG | 训练模型按需检索，并对检索段落和生成片段做相关性、支持度等自我评判 | [L03](./lectures/lecture-03.md) |
 | Semantic memory | 语义记忆 | 存储知识的记忆；写入常由 LLM 对事件做推理得到 | [L01](./lectures/lecture-01.md) |
+| SFT | 监督微调 | 用示范数据（如教师模型的轨迹）按交叉熵训练模型 | [L09](./lectures/lecture-09.md) |
 | Skill library | 技能库 | 以可执行代码保存的技能集合，按 embedding 检索 | [L01](./lectures/lecture-01.md) |
 | Sleep-time compute | 睡眠时计算 | 在用户提问前利用空闲时间预处理上下文、改写记忆，降低测试时计算 | [L07](./lectures/lecture-07.md) |
 | Speculative decoding | 投机解码 | 小模型起草若干 token，大模型并行验证，降低延迟 | [L02](./lectures/lecture-02.md) |
+| STaR | STaR | 用拒绝采样挖掘正确的推理轨迹并微调，答错时给提示让模型合理化 | [L09](./lectures/lecture-09.md) |
 | Swarm | 群体（去中心化） | 去中心化的编排模式：agent 可派生子 agent，并通过共享留言板全对全通信 | [L08](./lectures/lecture-08.md) |
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
@@ -159,6 +172,7 @@ title: 术语表
 | Temperature | 温度 | 对 logits 做缩放的采样参数；T 小更确定，T 大更多样 | [L02](./lectures/lecture-02.md) |
 | Temporal activity / workflow | Temporal 活动 / 工作流 | activity 是可失败、可重试的功能单元；workflow 是把 activity 串起来的确定性编排 | [L05](./lectures/lecture-05.md) |
 | Test-time scaling | 推理时扩展 | 多花推理算力换质量：长 CoT、推理等级、重复采样、自洽性 | [L02](./lectures/lecture-02.md) |
+| TextGrad | TextGrad | 把 LLM 的文字反馈当作 “梯度”，沿系统中的 prompt 反向传播 | [L09](./lectures/lecture-09.md) |
 | Thought | 思考 | ReAct 轨迹里的内部推理步骤 | [L01](./lectures/lecture-01.md) |
 | ToolBench / ToolLLM | — | 基于 RapidAPI 真实 API 的工具使用数据集与框架，微调出 ToolLLaMA 并配 API 检索器 | [L04](./lectures/lecture-04.md) |
 | Tool call | 工具调用 | 选择工具、填参数、校验、执行四步 | [L01](./lectures/lecture-01.md) |
