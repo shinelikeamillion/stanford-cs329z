@@ -17,7 +17,7 @@ title: 学习进度
 | [L05](./lectures/lecture-05.md) | Frameworks & Orchestration | 完成 | ☐ | ☐ | ☐ | ☐ |
 | [L06](./lectures/lecture-06.md) | Design Patterns & Scaffolds | 完成 | ☐ | — | ☐ | — |
 | [L07](./lectures/lecture-07.md) | Memory Architectures | 完成 | ☐ | — | ☐ | — |
-| [L08](./lectures/lecture-08.md) | Multi-Agent Systems | 占位 | ☐ | — | ☐ | — |
+| [L08](./lectures/lecture-08.md) | Multi-Agent Systems | 完成 | ☐ | — | ☐ | — |
 | [L09](./lectures/lecture-09.md) | Optimization（选读） | 占位 | ☐ | — | ☐ | — |
 | [L10](./lectures/lecture-10.md) | 嘉宾：Terminal-Bench | 占位 | ☐ | — | ☐ | — |
 | [L11](./lectures/lecture-11.md) | What Data Do Agents Need?（选读） | 占位 | ☐ | — | ☐ | — |

@@ -4,12 +4,15 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L07）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L08）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
+| A2A (Agent2Agent) | agent 间协议 | Google 提出的 agent 之间通信的协议，地位类似 MCP；规范 agent 发现、消息、任务进度和产物共享 | [L08](./lectures/lecture-08.md) |
 | Act | 行动 | ReAct 轨迹里的外部动作，通常是一次工具调用 | [L01](./lectures/lecture-01.md) |
 | Agent | 智能体 | 通过观察环境并采取行动来完成目标的系统；LLM 时代的 agent 以 LLM 为核心 | [L01](./lectures/lecture-01.md) |
+| Agent-as-tool | agent 当工具 | 调用方保留控制权，只把有边界的子请求交给专门 agent，拿回结果后继续 | [L08](./lectures/lecture-08.md) |
+| Agent Card | agent 名片 | A2A 中描述远程 agent 能力、技能、输入输出和认证方式的文档 | [L08](./lectures/lecture-08.md) |
 | Agent harness | agent 运行框架 | 包在 LLM 外面的工具、记忆、上下文管理与执行方式的整体设计，决定 agent 怎样观察和行动 | [L05](./lectures/lecture-05.md) |
 | Agent loop | agent 循环 | observe → think → act 的反复循环，直到完成任务 | [L01](./lectures/lecture-01.md) |
 | Agent–environment loop | 智能体–环境循环 | RL 视角下状态、动作、奖励之间的交互循环（Sutton & Barto） | [L01](./lectures/lecture-01.md) |
@@ -20,6 +23,7 @@ title: 术语表
 | ANN（Approximate Nearest Neighbor） | 近似最近邻 | 牺牲一点召回换取大量速度的向量检索，如 IVF、PQ、HNSW | [L03](./lectures/lecture-03.md) |
 | AST sub-tree matching | AST 子树匹配 | 把生成的 API 调用解析成语法树，检查是否是 API 库中某个调用的子树；对不上即为幻觉（Gorilla） | [L04](./lectures/lecture-04.md) |
 | Attention（self-attention） | 自注意力 | 每个 token 用 Q 匹配（因果 mask 内的）K，按 softmax 权重汇总 V | [L02](./lectures/lecture-02.md) |
+| AutoGen | AutoGen | 把多 agent 协作组织成对话模式（顺序、嵌套、群聊、层级）的框架 | [L08](./lectures/lecture-08.md) |
 | Beam search | 束搜索 | 同时保留若干条得分最高的候选序列并逐步扩展的解码策略 | [L02](./lectures/lecture-02.md) |
 | BFCL（Berkeley Function-Calling Leaderboard） | 伯克利函数调用排行榜 | 用 AST 离线、真实执行、多轮状态三种方式评测工具调用，并测相关性检测 | [L04](./lectures/lecture-04.md) |
 | Bi-encoder | 双塔编码器 | 问题和段落分别编码成向量再比较，段落向量可离线预计算，用于检索 | [L03](./lectures/lecture-03.md) |
@@ -39,6 +43,7 @@ title: 术语表
 | Context rot | 上下文腐烂 | 上下文越长，模型对其中信息的利用越差 | [L02](./lectures/lecture-02.md) |
 | Contextual retrieval | 上下文化检索 | 嵌入前用 LLM 给每个块补一句说明它在整篇文档中位置的上下文，再配合混合检索 | [L03](./lectures/lecture-03.md) |
 | Contract Net Protocol | 合同网协议 | 1980 年提出的多 agent 任务协商协议：发布任务、投标、中标 | [L01](./lectures/lecture-01.md) |
+| CooperBench | CooperBench | 600 个需要两个 agent 在同一代码库协作的编程任务；显示协作不如单 agent 独做 | [L08](./lectures/lecture-08.md) |
 | CRAG（Corrective RAG） | 纠正式 RAG | 用检索评估器把检索文档分为 Correct / Ambiguous / Incorrect，并触发精炼、外部搜索等不同动作 | [L03](./lectures/lecture-03.md) |
 | CRITIC | — | 给验证器接上搜索、代码解释器等外部工具，让模型借助工具反馈自我纠正 | [L06](./lectures/lecture-06.md) |
 | Cross-encoder | 交叉编码器 | 把问题和段落拼接后一起编码、全注意力交互；准确但慢，只适合对短名单重排 | [L03](./lectures/lecture-03.md) |
@@ -50,6 +55,7 @@ title: 术语表
 | DSPy optimizer | DSPy 优化器 | 给定数据和指标，自动改进程序的 prompt 或权重，如 GEPA | [L05](./lectures/lecture-05.md) |
 | DSPy signature | DSPy 签名 | 用带类型的输入输出字段声明一个 LM 调用，由框架翻译成 prompt | [L02](./lectures/lecture-02.md) |
 | Durable execution | 持久执行 | 把每一步的结果记录在服务端，进程崩溃后重放 workflow、已完成的步骤不重跑（Temporal） | [L05](./lectures/lecture-05.md) |
+| DyLAN | DyLAN | 按 agent 重要性分数组队、运行时动态淘汰 agent 并提前停止的动态多 agent 架构 | [L08](./lectures/lecture-08.md) |
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
@@ -58,8 +64,10 @@ title: 术语表
 | Generative Agents | 生成式智能体 | 用记忆流、按近因 / 重要性 / 相关性检索、反思与规划模拟可信人类行为的 agent 架构 | [L07](./lectures/lecture-07.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
+| G-Memory | G-Memory | 为多 agent 系统设计的三层图记忆：洞见图、查询图、交互图 | [L08](./lectures/lecture-08.md) |
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
+| Handoff | 交接 | 把控制权和相关上下文交给另一个 agent，由它接着与用户交互 | [L08](./lectures/lecture-08.md) |
 | HarnessTax | — | 同一个模型换不同 harness 时成功率与成本的差异 | [L05](./lectures/lecture-05.md) |
 | Hit@k / Failed@k | 命中率 / 失败率 | top k 中至少有一篇相关段落的问题比例 / 一篇都没有的问题比例，两者之和为 1 | [L03](./lectures/lecture-03.md) |
 | HNSW（Hierarchical Navigable Small World） | 分层可导航小世界图 | 多层邻近图索引：从稀疏的顶层开始贪心下降，约 log N 跳，召回高 | [L03](./lectures/lecture-03.md) |
@@ -77,6 +85,7 @@ title: 术语表
 | LoCoMo | — | 超长多会话对话记忆基准，含问答、事件摘要与多模态对话生成任务 | [L07](./lectures/lecture-07.md) |
 | LongMemEval-v2 | — | 在网页 agent 轨迹构成的巨大 haystack 上考察记忆的基准 | [L07](./lectures/lecture-07.md) |
 | Lost in the middle | 中间迷失 | 位置偏差：放在上下文中间的内容更容易被模型忽略 | [L03](./lectures/lecture-03.md) |
+| MAST | 多 agent 失败分类 | Cemri et al. 的多 agent 失败分类：系统设计问题、agent 间不一致、任务验证 | [L08](./lectures/lecture-08.md) |
 | MaxSim | 最大相似度打分 | ColBERT 的打分：对每个查询 token 取它与所有文档 token 的最大相似度，再求和 | [L03](./lectures/lecture-03.md) |
 | MCP host / client / server | MCP 主机 / 客户端 / 服务器 | AI 应用作为 host，为每个 server 建一个 client 保持专用连接；server 暴露工具等能力 | [L04](./lectures/lecture-04.md) |
 | MCP（Model Context Protocol） | 模型上下文协议 | 连接 AI 应用与数据、工具的标准化协议 | [L01](./lectures/lecture-01.md) |
@@ -86,10 +95,13 @@ title: 术语表
 | MemoryArena | — | 子任务相互依赖的多会话真实任务基准，用可验证约束评测记忆 | [L07](./lectures/lecture-07.md) |
 | Memory offloading | 记忆卸载 | 把信息写入记忆或文件，以便从上下文中裁掉（如 MemGPT） | [L06](./lectures/lecture-06.md) |
 | Memory poisoning | 记忆投毒 | 向 agent 的记忆或知识库注入恶意内容，触发危险行为（如 AgentPoison） | [L07](./lectures/lecture-07.md) |
+| Message board | 留言板 | 多个 agent 发布和读取消息的共享空间，如 MetaGPT 的共享消息池 | [L08](./lectures/lecture-08.md) |
+| MetaGPT | MetaGPT | 按软件公司 SOP 分角色、通过共享消息池协作的多 agent 框架 | [L08](./lectures/lecture-08.md) |
 | Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
 | Multi-agent debate | 多智能体辩论 | 多个模型实例互相给出并修改答案，以提高推理正确性 | [L01](./lectures/lecture-01.md) |
+| Multi-agent system (MAS) | 多智能体系统 | 多个 agent 为共同任务协作的系统；设计时要考虑编排、通信、协调 | [L08](./lectures/lecture-08.md) |
 | Multi-head attention | 多头注意力 | 多组 W_Q / W_K / W_V 并行计算注意力，拼接后用 W_O 投影回模型维度 | [L02](./lectures/lecture-02.md) |
 | nDCG@k | 归一化折损累计增益 | 按排名位置对相关性打折扣的排序质量指标，再除以理想排序的 DCG | [L03](./lectures/lecture-03.md) |
 | Needle in a haystack | 大海捞针测试 | 在不同长度、不同深度的长上下文里埋一句事实，测模型能否取回 | [L04](./lectures/lecture-04.md) |
@@ -139,8 +151,10 @@ title: 术语表
 | Skill library | 技能库 | 以可执行代码保存的技能集合，按 embedding 检索 | [L01](./lectures/lecture-01.md) |
 | Sleep-time compute | 睡眠时计算 | 在用户提问前利用空闲时间预处理上下文、改写记忆，降低测试时计算 | [L07](./lectures/lecture-07.md) |
 | Speculative decoding | 投机解码 | 小模型起草若干 token，大模型并行验证，降低延迟 | [L02](./lectures/lecture-02.md) |
+| Swarm | 群体（去中心化） | 去中心化的编排模式：agent 可派生子 agent，并通过共享留言板全对全通信 | [L08](./lectures/lecture-08.md) |
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
+| Task ledger | 任务账本 | 显式记录目标、计划、分派、依赖、进度和阻碍，用来引导多 agent 协调 | [L08](./lectures/lecture-08.md) |
 | τ-bench | — | 工具–agent–用户三方交互评测：模拟用户 + 领域政策 + 数据库终态评分，用 pass^k | [L04](./lectures/lecture-04.md) |
 | Temperature | 温度 | 对 logits 做缩放的采样参数；T 小更确定，T 大更多样 | [L02](./lectures/lecture-02.md) |
 | Temporal activity / workflow | Temporal 活动 / 工作流 | activity 是可失败、可重试的功能单元；workflow 是把 activity 串起来的确定性编排 | [L05](./lectures/lecture-05.md) |
@@ -153,3 +167,4 @@ title: 术语表
 | tools/list / tools/call | — | MCP 中发现工具与执行工具的 JSON-RPC 方法 | [L04](./lectures/lecture-04.md) |
 | Workflow | 工作流 | 由代码固定步骤的 LLM 系统，区别于由 LLM 决定步骤的 agent | [L01](./lectures/lecture-01.md) |
 | Working memory | 工作记忆 | agent 当前看到并在推理的内容，通常就是上下文窗口 | [L07](./lectures/lecture-07.md) |
+| Worktree isolation | 工作树隔离 | 给每个 agent 独立的 checkout 和分支，完成后再合并并测试 | [L08](./lectures/lecture-08.md) |
