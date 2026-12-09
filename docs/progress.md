@@ -4,7 +4,7 @@ title: 学习进度
 
 # 学习进度
 
-状态说明：笔记 = 本站笔记的完成度（占位 / 进行中 / 完成）；课件、视频、阅读、动手 = 我自己的学习进度，用 ☐ 与 ☑ 手动勾选。最后更新：2026-12-08。
+状态说明：笔记 = 本站笔记的完成度（占位 / 进行中 / 完成）；课件、视频、阅读、动手 = 我自己的学习进度，用 ☐ 与 ☑ 手动勾选。最后更新：2026-12-09。
 
 ## 讲义
 
@@ -13,7 +13,7 @@ title: 学习进度
 | [L01](./lectures/lecture-01.md) | 导论 | 完成 | ☑ | ☐ | ☐ | — |
 | [L02](./lectures/lecture-02.md) | LLMs for Builders | 完成 | ☐ | ☐ | ☐ | — |
 | [L03](./lectures/lecture-03.md) | RAG | 完成 | ☐ | ☐ | ☐ | — |
-| [L04](./lectures/lecture-04.md) | Tool Use & Function Calling | 占位 | ☐ | ☐ | ☐ | — |
+| [L04](./lectures/lecture-04.md) | Tool Use & Function Calling | 完成 | ☐ | ☐ | ☐ | — |
 | [L05](./lectures/lecture-05.md) | Frameworks & Orchestration | 占位 | ☐ | ☐ | ☐ | ☐ |
 | [L06](./lectures/lecture-06.md) | Design Patterns & Scaffolds | 占位 | ☐ | — | ☐ | — |
 | [L07](./lectures/lecture-07.md) | Memory Architectures | 占位 | ☐ | — | ☐ | — |
