@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L06）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L07）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ title: 术语表
 | Agent–environment loop | 智能体–环境循环 | RL 视角下状态、动作、奖励之间的交互循环（Sutton & Barto） | [L01](./lectures/lecture-01.md) |
 | Agentic RAG | 智能体式 RAG | 把检索当作 agent 循环里的一个动作，由 agent 决定是否检索、发出什么查询、结果是否够好 | [L03](./lectures/lecture-03.md) |
 | Agentic system | 智能体系统 | 课程对 “由 LLM 驱动、会观察和行动的系统” 的统称 | [L01](./lectures/lecture-01.md) |
+| Agent Workflow Memory（AWM） | agent 工作流记忆 | 从成功轨迹中归纳出抽象的可复用工作流，放进系统 prompt 供后续任务使用 | [L07](./lectures/lecture-07.md) |
+| A-Mem | — | 专门管理记忆的 agent：为每条交互建带标签的笔记、自动建立链接，并让旧记忆随新记忆演化 | [L07](./lectures/lecture-07.md) |
 | ANN（Approximate Nearest Neighbor） | 近似最近邻 | 牺牲一点召回换取大量速度的向量检索，如 IVF、PQ、HNSW | [L03](./lectures/lecture-03.md) |
 | AST sub-tree matching | AST 子树匹配 | 把生成的 API 调用解析成语法树，检查是否是 API 库中某个调用的子树；对不上即为幻觉（Gorilla） | [L04](./lectures/lecture-04.md) |
 | Attention（self-attention） | 自注意力 | 每个 token 用 Q 匹配（因果 mask 内的）K，按 softmax 权重汇总 V | [L02](./lectures/lecture-02.md) |
@@ -25,6 +27,7 @@ title: 术语表
 | Causal mask | 因果掩码 | 让每个位置只能看到它之前的 token，是 decoder-only 逐 token 生成的前提 | [L02](./lectures/lecture-02.md) |
 | Chain-of-Thought（CoT） | 思维链 | 让模型先写出中间推理步骤再作答的提示方法 | [L01](./lectures/lecture-01.md) |
 | Chunking | 切块 | 把长文档切成检索的基本单位；块太小缺上下文，太大混合多个主题，常用 10–20% 重叠 | [L03](./lectures/lecture-03.md) |
+| CoALA | — | 语言 agent 的认知架构框架：工作记忆 + 程序 / 语义 / 情景三类长期记忆 + 决策过程 | [L07](./lectures/lecture-07.md) |
 | CodeAct | 代码即动作 | 用可执行的 Python 代码而不是 JSON 作为 agent 的动作，可用循环、变量和库，轮数更少 | [L06](./lectures/lecture-06.md) |
 | ColBERT | — | late interaction 检索模型：每个 token 一个向量，文档向量离线索引，打分时用 MaxSim | [L03](./lectures/lecture-03.md) |
 | Compaction | 压缩 | 上下文过长时重写或压缩，需要决定保留什么；丢得太多会丢失关键约束 | [L02](./lectures/lecture-02.md) |
@@ -52,6 +55,7 @@ title: 术语表
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
 | Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
+| Generative Agents | 生成式智能体 | 用记忆流、按近因 / 重要性 / 相关性检索、反思与规划模拟可信人类行为的 agent 架构 | [L07](./lectures/lecture-07.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
@@ -70,12 +74,18 @@ title: 术语表
 | Linear attention | 线性注意力 | 去掉 softmax、改变结合顺序，用固定大小的状态递推，复杂度对长度是线性的 | [L02](./lectures/lecture-02.md) |
 | LLMCompiler | — | 先由规划器生成任务 DAG，再并行执行工具调用，必要时动态重规划 | [L06](./lectures/lecture-06.md) |
 | LLM Core | LLM 核心 | agent 骨架中负责生成思考与动作的语言模型 | [L01](./lectures/lecture-01.md) |
+| LoCoMo | — | 超长多会话对话记忆基准，含问答、事件摘要与多模态对话生成任务 | [L07](./lectures/lecture-07.md) |
+| LongMemEval-v2 | — | 在网页 agent 轨迹构成的巨大 haystack 上考察记忆的基准 | [L07](./lectures/lecture-07.md) |
 | Lost in the middle | 中间迷失 | 位置偏差：放在上下文中间的内容更容易被模型忽略 | [L03](./lectures/lecture-03.md) |
 | MaxSim | 最大相似度打分 | ColBERT 的打分：对每个查询 token 取它与所有文档 token 的最大相似度，再求和 | [L03](./lectures/lecture-03.md) |
 | MCP host / client / server | MCP 主机 / 客户端 / 服务器 | AI 应用作为 host，为每个 server 建一个 client 保持专用连接；server 暴露工具等能力 | [L04](./lectures/lecture-04.md) |
 | MCP（Model Context Protocol） | 模型上下文协议 | 连接 AI 应用与数据、工具的标准化协议 | [L01](./lectures/lecture-01.md) |
+| Mem0 | — | 后台抽取事实并用 ADD / UPDATE / DELETE / NOOP 解决冲突的记忆层 | [L07](./lectures/lecture-07.md) |
+| MemGPT | — | 让 LLM 用函数管理自己的分层记忆：工作上下文、FIFO 队列、回忆存储、归档存储 | [L07](./lectures/lecture-07.md) |
 | Memory | 记忆 | 在上下文窗口之外保存信息的机制，分 episodic、semantic、procedural | [L01](./lectures/lecture-01.md) |
+| MemoryArena | — | 子任务相互依赖的多会话真实任务基准，用可验证约束评测记忆 | [L07](./lectures/lecture-07.md) |
 | Memory offloading | 记忆卸载 | 把信息写入记忆或文件，以便从上下文中裁掉（如 MemGPT） | [L06](./lectures/lecture-06.md) |
+| Memory poisoning | 记忆投毒 | 向 agent 的记忆或知识库注入恶意内容，触发危险行为（如 AgentPoison） | [L07](./lectures/lecture-07.md) |
 | Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
@@ -89,10 +99,13 @@ title: 术语表
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
+| Over-personalization | 过度个性化 | 模型过于急切地使用记忆中的偏好，在不相关的场合硬套 | [L07](./lectures/lecture-07.md) |
 | Parallelization（sectioning / voting） | 并行化（分段 / 投票） | 独立子任务并行处理，或同一输入多次处理后聚合 | [L06](./lectures/lecture-06.md) |
+| Parametric memory | 参数记忆 | 写在模型权重里的知识与技能，靠预训练或微调更新；与放进上下文的记忆相对 | [L07](./lectures/lecture-07.md) |
 | pass@k | — | k 次尝试里至少一次成功的概率，衡量能力上限 | [L04](./lectures/lecture-04.md) |
 | pass^k | — | k 次独立尝试全部成功的概率，衡量可靠性；与 “至少一次成功” 的 pass@k 相对 | [L04](./lectures/lecture-04.md) |
 | Persistent event log | 持久事件日志 | 只追加的事件记录，每次调用 LLM 时从中重建输入（如 OpenHands） | [L06](./lectures/lecture-06.md) |
+| PersonaMem | — | 用户偏好随时间演化的多会话个性化记忆基准（多选题） | [L07](./lectures/lecture-07.md) |
 | Planning & Reasoning | 规划与推理 | agent 中更新自身内部状态的思考部分 | [L01](./lectures/lecture-01.md) |
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
 | Prefill | 预填充阶段 | 一次性并行处理整个 prompt 并写入 KV cache，偏算力受限 | [L02](./lectures/lecture-02.md) |
@@ -124,6 +137,7 @@ title: 术语表
 | Self-RAG | 自我反思式 RAG | 训练模型按需检索，并对检索段落和生成片段做相关性、支持度等自我评判 | [L03](./lectures/lecture-03.md) |
 | Semantic memory | 语义记忆 | 存储知识的记忆；写入常由 LLM 对事件做推理得到 | [L01](./lectures/lecture-01.md) |
 | Skill library | 技能库 | 以可执行代码保存的技能集合，按 embedding 检索 | [L01](./lectures/lecture-01.md) |
+| Sleep-time compute | 睡眠时计算 | 在用户提问前利用空闲时间预处理上下文、改写记忆，降低测试时计算 | [L07](./lectures/lecture-07.md) |
 | Speculative decoding | 投机解码 | 小模型起草若干 token，大模型并行验证，降低延迟 | [L02](./lectures/lecture-02.md) |
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
@@ -138,3 +152,4 @@ title: 术语表
 | ToolkenGPT | — | 把每个工具表示成一个新 token（toolken）并只训练其嵌入，触发后切到工具模式补参数 | [L04](./lectures/lecture-04.md) |
 | tools/list / tools/call | — | MCP 中发现工具与执行工具的 JSON-RPC 方法 | [L04](./lectures/lecture-04.md) |
 | Workflow | 工作流 | 由代码固定步骤的 LLM 系统，区别于由 LLM 决定步骤的 agent | [L01](./lectures/lecture-01.md) |
+| Working memory | 工作记忆 | agent 当前看到并在推理的内容，通常就是上下文窗口 | [L07](./lectures/lecture-07.md) |
