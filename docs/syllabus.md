@@ -55,11 +55,11 @@ title: 课程大纲与日程
 | [L17](./lectures/lecture-17.md) | 11/18 三 | Agent Safety & Guardrails | 课件、视频 | 完成 |
 | — | 11/23、11/25 | 感恩节，停课 | — | — |
 | [L18](./lectures/lecture-18.md) | 11/30 一 | Coding & Software Agents | 课件、视频 | 完成 |
-| [L19](./lectures/lecture-19.md) | 12/2 三 | Personal Agents | 暂无 | 占位 |
+| [L19](./lectures/lecture-19.md) | 12/2 三 | Proactive Agents | 课件、视频 | 完成 |
 | — | 12/9 三 | Final Project Demo Day（3:30–6:30 p.m. PT，地点待定） | — | — |
 
 ::: info 编号说明
-官方课件文件名是 `lecture01.pdf`…`lecture13.pdf`、`lecture15.pdf`，没有 `lecture14.pdf`，因为 11/9 是炉边谈话。本站沿用这个编号，并把后面的讲次顺延（L16 起）。L19 在官网上早先写作 Proactive Agents，现在是 Personal Agents；以官网当前标题为准。
+官方课件文件名是 `lecture01.pdf`…`lecture13.pdf`、`lecture15.pdf`，没有 `lecture14.pdf`，因为 11/9 是炉边谈话。本站沿用这个编号，并把后面的讲次顺延（L16 起）。L19 的标题在官网上曾改作 Personal Agents；2026-12-09 核对时官网和课件都是 Proactive Agents，以官网当前标题为准。
 :::
 
 ## 作业与论文视频

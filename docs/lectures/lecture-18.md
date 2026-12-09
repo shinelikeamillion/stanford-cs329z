@@ -3,7 +3,7 @@ title: "L18 Coding & Software Agents"
 lecture: 18
 date: "2026-11-30"
 status: complete
-theme: "Coding Agents & Personal Agents"
+theme: "Coding Agents & Proactive Agents"
 speakers: "Diyi Yang、Michael Ryan、John Yang"
 slides: "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
 video: "https://youtu.be/kx6314HoVPI"

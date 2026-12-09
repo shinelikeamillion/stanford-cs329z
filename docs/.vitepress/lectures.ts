@@ -25,5 +25,5 @@ export const lectures: LectureEntry[] = [
   { n: 16, short: '嘉宾：SWE-bench' },
   { n: 17, short: 'Agent Safety & Guardrails' },
   { n: 18, short: 'Coding & Software Agents' },
-  { n: 19, short: 'Personal Agents' },
+  { n: 19, short: 'Proactive Agents' },
 ]

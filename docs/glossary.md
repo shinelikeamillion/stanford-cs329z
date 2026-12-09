@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L18）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L19）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -26,6 +26,7 @@ title: 术语表
 | Agentic RAG | 智能体式 RAG | 把检索当作 agent 循环里的一个动作，由 agent 决定是否检索、发出什么查询、结果是否够好 | [L03](./lectures/lecture-03.md) |
 | Agentic system | 智能体系统 | 课程对 “由 LLM 驱动、会观察和行动的系统” 的统称 | [L01](./lectures/lecture-01.md) |
 | Agent Workflow Memory（AWM） | agent 工作流记忆 | 从成功轨迹中归纳出抽象的可复用工作流，放进系统 prompt 供后续任务使用 | [L07](./lectures/lecture-07.md) |
+| Always-on agent | 常开 agent | 由事件或定时器唤醒、每次运行很短但循环不停的 agent | [L19](./lectures/lecture-19.md) |
 | A-Mem | — | 专门管理记忆的 agent：为每条交互建带标签的笔记、自动建立链接，并让旧记忆随新记忆演化 | [L07](./lectures/lecture-07.md) |
 | ANN（Approximate Nearest Neighbor） | 近似最近邻 | 牺牲一点召回换取大量速度的向量检索，如 IVF、PQ、HNSW | [L03](./lectures/lecture-03.md) |
 | AST sub-tree matching | AST 子树匹配 | 把生成的 API 调用解析成语法树，检查是否是 API 库中某个调用的子树；对不上即为幻觉（Gorilla） | [L04](./lectures/lecture-04.md) |
@@ -46,6 +47,7 @@ title: 术语表
 | Chain-of-thought monitoring | 思维链监控 | 监控推理链来发现不当行为；过度优化可能促成混淆 | [L17](./lectures/lecture-17.md) |
 | Chunking | 切块 | 把长文档切成检索的基本单位；块太小缺上下文，太大混合多个主题，常用 10–20% 重叠 | [L03](./lectures/lecture-03.md) |
 | CoALA | — | 语言 agent 的认知架构框架：工作记忆 + 程序 / 语义 / 情景三类长期记忆 + 决策过程 | [L07](./lectures/lecture-07.md) |
+| Coco | Coco | 双 agent 的本地主动 agent 案例：常开观察者 + 按需执行者 | [L19](./lectures/lecture-19.md) |
 | CodeAct | 代码即动作 | 用可执行的 Python 代码而不是 JSON 作为 agent 的动作，可用循环、变量和库，轮数更少 | [L06](./lectures/lecture-06.md) |
 | Coding agent | 编程 agent | ReAct 的具体实例：环境是终端，动作空间是 bash 代码 | [L18](./lectures/lecture-18.md) |
 | ColBERT | — | late interaction 检索模型：每个 token 一个向量，文档向量离线索引，打分时用 MaxSim | [L03](./lectures/lecture-03.md) |
@@ -56,6 +58,7 @@ title: 术语表
 | Constrained decoding | 约束解码 | 在解码时强制输出符合某种结构（如用有限状态机），常用于结构化输出 | [L02](./lectures/lecture-02.md) |
 | Context engineering | 上下文工程 | 决定什么信息、按什么顺序、何时进入 agent 的上下文，包括检索与压缩 | [L02](./lectures/lecture-02.md) |
 | Context rot | 上下文腐烂 | 上下文越长，模型对其中信息的利用越差 | [L02](./lectures/lecture-02.md) |
+| Contextual integrity | 上下文完整性 | 判断信息流是否符合其所在情境的隐私框架 | [L19](./lectures/lecture-19.md) |
 | Contextual retrieval | 上下文化检索 | 嵌入前用 LLM 给每个块补一句说明它在整篇文档中位置的上下文，再配合混合检索 | [L03](./lectures/lecture-03.md) |
 | Contract Net Protocol | 合同网协议 | 1980 年提出的多 agent 任务协商协议：发布任务、投标、中标 | [L01](./lectures/lecture-01.md) |
 | CooperBench | CooperBench | 600 个需要两个 agent 在同一代码库协作的编程任务；显示协作不如单 agent 独做 | [L08](./lectures/lecture-08.md) |
@@ -89,6 +92,7 @@ title: 术语表
 | F2P / P2P tests | F2P / P2P 测试 | fail-to-pass：修复前失败、修复后应通过；pass-to-pass：修复前后都应通过，用于防回归 | [L15](./lectures/lecture-15.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | GAE | 广义优势估计 | PPO 中结合价值模型估计每个 token 的优势 | [L09](./lectures/lecture-09.md) |
+| General User Model (GUM) | 通用用户模型 | 把屏幕观察转成带置信度、可修订的用户命题 | [L19](./lectures/lecture-19.md) |
 | Generative Agents | 生成式智能体 | 用记忆流、按近因 / 重要性 / 相关性检索、反思与规划模拟可信人类行为的 agent 架构 | [L07](./lectures/lecture-07.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
@@ -98,6 +102,7 @@ title: 术语表
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
 | GRPO | 组相对策略优化 | 去掉价值模型的 RL 算法：对同一 prompt 采样一组输出，用组内奖励的 z 分数作优势 | [L09](./lectures/lecture-09.md) |
+| GUMBO | GUMBO | 建在 GUM 之上的主动、保护隐私的助手；按期望效用决定是否打扰 | [L19](./lectures/lecture-19.md) |
 | Handoff | 交接 | 把控制权和相关上下文交给另一个 agent，由它接着与用户交互 | [L08](./lectures/lecture-08.md) |
 | Harbor | Harbor | Terminal-Bench 团队的评测驱动开发框架，可在任意沙箱中并行运行任意 agent、模型和任务 | [L10](./lectures/lecture-10.md) |
 | Harness overfitting | harness 过拟合 | 只用一种 harness 的轨迹训练，模型把它的格式习惯一起学走，换 harness 就失效 | [L11](./lectures/lecture-11.md) |
@@ -112,6 +117,7 @@ title: 术语表
 | Indirect prompt injection | 间接提示注入 | 指令藏在 agent 读取的外部内容里（网页、邮件、文档、工具输出） | [L17](./lectures/lecture-17.md) |
 | Inductive synthesis | 归纳合成 | 从输入输出例子出发，在程序空间里搜索程序 | [L18](./lectures/lecture-18.md) |
 | InterCode | InterCode | 把交互式编程做成 RL 环境：代码为动作，执行反馈为观察 | [L18](./lectures/lecture-18.md) |
+| Interrupt gate | 打扰门 | 决定主动 agent 是否以及何时开口的组件 | [L19](./lectures/lecture-19.md) |
 | Inverse dynamics model (IDM) | 逆动力学模型 | 从前后两帧屏幕推断中间的点击或按键，用来给录屏视频打动作标签 | [L11](./lectures/lecture-11.md) |
 | JSON Schema | — | 描述 JSON 数据结构（类型、属性、必填项、枚举）的规范，function calling 与 MCP 用它描述工具输入 | [L04](./lectures/lecture-04.md) |
 | Knowledge-base poisoning | 知识库投毒 | 往检索库放少量恶意段落以操纵检索结果（PoisonedRAG） | [L17](./lectures/lecture-17.md) |
@@ -126,6 +132,7 @@ title: 术语表
 | LLM Core | LLM 核心 | agent 骨架中负责生成思考与动作的语言模型 | [L01](./lectures/lecture-01.md) |
 | LoCoMo | — | 超长多会话对话记忆基准，含问答、事件摘要与多模态对话生成任务 | [L07](./lectures/lecture-07.md) |
 | LongMemEval-v2 | — | 在网页 agent 轨迹构成的巨大 haystack 上考察记忆的基准 | [L07](./lectures/lecture-07.md) |
+| LongNAP | LongNAP | 带检索的长上下文下一步行动预测器 | [L19](./lectures/lecture-19.md) |
 | Lost in the middle | 中间迷失 | 位置偏差：放在上下文中间的内容更容易被模型忽略 | [L03](./lectures/lecture-03.md) |
 | MAST | 多 agent 失败分类 | Cemri et al. 的多 agent 失败分类：系统设计问题、agent 间不一致、任务验证 | [L08](./lectures/lecture-08.md) |
 | MaxSim | 最大相似度打分 | ColBERT 的打分：对每个查询 token 取它与所有文档 token 的最大相似度，再求和 | [L03](./lectures/lecture-03.md) |
@@ -144,6 +151,7 @@ title: 术语表
 | Mind2Web | Mind2Web | 众包在 137 个真实网站上录制 2,000 多个任务动作序列的 Web agent 数据集 | [L11](./lectures/lecture-11.md) |
 | mini-SWE-agent | mini-SWE-agent | 约 100 行、只用 bash 的最小 scaffold | [L18](./lectures/lecture-18.md) |
 | MIPROv2 | MIPROv2 | DSPy 优化器：自举示例、有依据地提议指令、用贝叶斯代理模型搜索组合 | [L09](./lectures/lecture-09.md) |
+| Mixed-initiative | 混合主动 | 综合收益、成本与不确定性，决定自动行动、询问还是不动（Horvitz, 1999） | [L19](./lectures/lecture-19.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
 | Multi-agent debate | 多智能体辩论 | 多个模型实例互相给出并修改答案，以提高推理正确性 | [L01](./lectures/lecture-01.md) |
 | Multi-agent system (MAS) | 多智能体系统 | 多个 agent 为共同任务协作的系统；设计时要考虑编排、通信、协调 | [L08](./lectures/lecture-08.md) |
@@ -151,11 +159,13 @@ title: 术语表
 | nDCG@k | 归一化折损累计增益 | 按排名位置对相关性打折扣的排序质量指标，再除以理想排序的 DCG | [L03](./lectures/lecture-03.md) |
 | Needle in a haystack | 大海捞针测试 | 在不同长度、不同深度的长上下文里埋一句事实，测模型能否取回 | [L04](./lectures/lecture-04.md) |
 | Negative-aware training (NAT) | 带失败标签的训练 | 用前缀或后缀标明轨迹成功或失败，让失败轨迹也能用于训练 | [L12](./lectures/lecture-12.md) |
+| Next Action Prediction (NAP) | 下一步行动预测 | 给定近期事件历史，预测未来事件序列 | [L19](./lectures/lecture-19.md) |
 | Nucleus sampling（top-p） | 核采样 | 在累计概率刚好超过 p 的最小 token 集合里采样 | [L02](./lectures/lecture-02.md) |
 | Observability | 可观测性 | 记录模型调用、工具调用、状态变化和错误，用于调试与监控（MLflow、LangSmith、Langfuse） | [L05](./lectures/lecture-05.md) |
 | Observation masking | 观察遮蔽 | 直接截断或隐藏旧的工具输出，而不是用 LLM 摘要来压缩上下文 | [L06](./lectures/lecture-06.md) |
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
 | On-policy distillation | 在线策略蒸馏 | 学生自己采样，教师对每个 token 打分（反向 KL），兼具 on-policy 和密集信号 | [L09](./lectures/lecture-09.md) |
+| OpenClaw | OpenClaw | 开源的常开个人 agent（网关 + 技能 + MCP + 自动化） | [L19](./lectures/lecture-19.md) |
 | OPRO | OPRO | 把历史指令及其得分交给 LLM，让它写出新指令的优化方法 | [L09](./lectures/lecture-09.md) |
 | Oracle solution | 参考解 | 任务自带的标准解法脚本，用来调试环境和验证器 | [L10](./lectures/lecture-10.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
@@ -177,6 +187,8 @@ title: 术语表
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
 | PPO | 近端策略优化 | 需要策略、参考、奖励、价值四个模型的 RL 算法，用 GAE 估计逐 token 优势 | [L09](./lectures/lecture-09.md) |
 | Prefill | 预填充阶段 | 一次性并行处理整个 prompt 并写入 KV cache，偏算力受限 | [L02](./lectures/lecture-02.md) |
+| Proactive agent | 主动 agent | 预测需求并在用户开口前行动的 agent | [L19](./lectures/lecture-19.md) |
+| ProactiveBench | ProactiveBench | Lu et al. 的主动 agent 评测，用奖励模型模拟用户接受或拒绝 | [L19](./lectures/lecture-19.md) |
 | Procedural memory | 程序性记忆 | 存储技能的记忆，例如 Voyager 的代码技能库 | [L01](./lectures/lecture-01.md) |
 | Program synthesis | 程序合成 | 从规约自动生成程序 | [L18](./lectures/lecture-18.md) |
 | Progressive disclosure | 渐进披露 | 工具和说明在需要时才放进上下文，如 skill 文件 | [L06](./lectures/lecture-06.md) |
