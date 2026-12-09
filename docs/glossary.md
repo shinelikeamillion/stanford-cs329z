@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L10）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L11）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ title: 术语表
 | Durable execution | 持久执行 | 把每一步的结果记录在服务端，进程崩溃后重放 workflow、已完成的步骤不重跑（Temporal） | [L05](./lectures/lecture-05.md) |
 | DyLAN | DyLAN | 按 agent 重要性分数组队、运行时动态淘汰 agent 并提前停止的动态多 agent 架构 | [L08](./lectures/lecture-08.md) |
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
+| Environment (agent data) | 环境 | 任务 + 沙箱 + 验证器，用于 RL 练习的 agent 数据 | [L11](./lectures/lecture-11.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
 | Evaluation harness | 评测框架 | 端到端运行评测的基础设施：准备环境、运行 agent、调用验证器、记录结果 | [L10](./lectures/lecture-10.md) |
@@ -76,12 +77,14 @@ title: 术语表
 | GRPO | 组相对策略优化 | 去掉价值模型的 RL 算法：对同一 prompt 采样一组输出，用组内奖励的 z 分数作优势 | [L09](./lectures/lecture-09.md) |
 | Handoff | 交接 | 把控制权和相关上下文交给另一个 agent，由它接着与用户交互 | [L08](./lectures/lecture-08.md) |
 | Harbor | Harbor | Terminal-Bench 团队的评测驱动开发框架，可在任意沙箱中并行运行任意 agent、模型和任务 | [L10](./lectures/lecture-10.md) |
+| Harness overfitting | harness 过拟合 | 只用一种 harness 的轨迹训练，模型把它的格式习惯一起学走，换 harness 就失效 | [L11](./lectures/lecture-11.md) |
 | HarnessTax | — | 同一个模型换不同 harness 时成功率与成本的差异 | [L05](./lectures/lecture-05.md) |
 | Hit@k / Failed@k | 命中率 / 失败率 | top k 中至少有一篇相关段落的问题比例 / 一篇都没有的问题比例，两者之和为 1 | [L03](./lectures/lecture-03.md) |
 | HNSW（Hierarchical Navigable Small World） | 分层可导航小世界图 | 多层邻近图索引：从稀疏的顶层开始贪心下降，约 log N 跳，召回高 | [L03](./lectures/lecture-03.md) |
 | Hybrid attention | 混合注意力 | 全局 softmax 注意力与线性注意力混合使用，兼顾效率与检索能力 | [L02](./lectures/lecture-02.md) |
 | Hybrid search | 混合检索 | 同时运行稀疏检索和稠密检索，再融合两份排序列表，弥补彼此的失败 | [L03](./lectures/lecture-03.md) |
 | In-context learning | 上下文学习 | 在 prompt 中放示例，不更新权重就让模型学会新任务 | [L01](./lectures/lecture-01.md) |
+| Inverse dynamics model (IDM) | 逆动力学模型 | 从前后两帧屏幕推断中间的点击或按键，用来给录屏视频打动作标签 | [L11](./lectures/lecture-11.md) |
 | JSON Schema | — | 描述 JSON 数据结构（类型、属性、必填项、枚举）的规范，function calling 与 MCP 用它描述工具输入 | [L04](./lectures/lecture-04.md) |
 | KV cache | KV 缓存 | 缓存历史 token 的 K 与 V，避免 decode 时重算；大小随上下文线性增长 | [L02](./lectures/lecture-02.md) |
 | LangGraph | — | 以共享 state、节点（读写 state 的函数）和边（控制流）构建工作流与 agent 的框架 | [L05](./lectures/lecture-05.md) |
@@ -107,6 +110,7 @@ title: 术语表
 | MetaGPT | MetaGPT | 按软件公司 SOP 分角色、通过共享消息池协作的多 agent 框架 | [L08](./lectures/lecture-08.md) |
 | Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
+| Mind2Web | Mind2Web | 众包在 137 个真实网站上录制 2,000 多个任务动作序列的 Web agent 数据集 | [L11](./lectures/lecture-11.md) |
 | MIPROv2 | MIPROv2 | DSPy 优化器：自举示例、有依据地提议指令、用贝叶斯代理模型搜索组合 | [L09](./lectures/lecture-09.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
 | Multi-agent debate | 多智能体辩论 | 多个模型实例互相给出并修改答案，以提高推理正确性 | [L01](./lectures/lecture-01.md) |
@@ -164,12 +168,15 @@ title: 术语表
 | Self-RAG | 自我反思式 RAG | 训练模型按需检索，并对检索段落和生成片段做相关性、支持度等自我评判 | [L03](./lectures/lecture-03.md) |
 | Semantic memory | 语义记忆 | 存储知识的记忆；写入常由 LLM 对事件做推理得到 | [L01](./lectures/lecture-01.md) |
 | SFT | 监督微调 | 用示范数据（如教师模型的轨迹）按交叉熵训练模型 | [L09](./lectures/lecture-09.md) |
+| Simulated user | 模拟用户 | 由 LLM 扮演用户与 agent 对话，用于训练或评测（如 τ-bench） | [L11](./lectures/lecture-11.md) |
 | Skill library | 技能库 | 以可执行代码保存的技能集合，按 embedding 检索 | [L01](./lectures/lecture-01.md) |
 | Sleep-time compute | 睡眠时计算 | 在用户提问前利用空闲时间预处理上下文、改写记忆，降低测试时计算 | [L07](./lectures/lecture-07.md) |
 | Speculative decoding | 投机解码 | 小模型起草若干 token，大模型并行验证，降低延迟 | [L02](./lectures/lecture-02.md) |
 | STaR | STaR | 用拒绝采样挖掘正确的推理轨迹并微调，答错时给提示让模型合理化 | [L09](./lectures/lecture-09.md) |
 | Swarm | 群体（去中心化） | 去中心化的编排模式：agent 可派生子 agent，并通过共享留言板全对全通信 | [L08](./lectures/lecture-08.md) |
+| SWE-smith | SWE-smith | 在真实仓库中注入 bug 并让 LM 写 issue，批量合成可验证 SWE 任务 | [L11](./lectures/lecture-11.md) |
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
+| Synatra | Synatra | 用 LLM 把教程和网页离线改写成分步示范的合成轨迹方法 | [L11](./lectures/lecture-11.md) |
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
 | Task ledger | 任务账本 | 显式记录目标、计划、分派、依赖、进度和阻碍，用来引导多 agent 协调 | [L08](./lectures/lecture-08.md) |
 | τ-bench | — | 工具–agent–用户三方交互评测：模拟用户 + 领域政策 + 数据库终态评分，用 pass^k | [L04](./lectures/lecture-04.md) |
@@ -184,6 +191,7 @@ title: 术语表
 | Toolformer | — | 让语言模型自监督地学会何时、如何调用 API 的方法 | [L01](./lectures/lecture-01.md) |
 | ToolkenGPT | — | 把每个工具表示成一个新 token（toolken）并只训练其嵌入，触发后切到工具模式补参数 | [L04](./lectures/lecture-04.md) |
 | tools/list / tools/call | — | MCP 中发现工具与执行工具的 JSON-RPC 方法 | [L04](./lectures/lecture-04.md) |
+| Trajectory | 轨迹 | agent 解决任务的完整记录（思考、动作、观察……提交），可用于 SFT | [L11](./lectures/lecture-11.md) |
 | Trial | 试验 | 对一个评测任务的一次尝试 | [L10](./lectures/lecture-10.md) |
 | Verifier | 验证器 | 根据环境最终状态给 agent 表现打分的逻辑，可以是程序化检查或 LLM 评审 | [L10](./lectures/lecture-10.md) |
 | Workflow | 工作流 | 由代码固定步骤的 LLM 系统，区别于由 LLM 决定步骤的 agent | [L01](./lectures/lecture-01.md) |

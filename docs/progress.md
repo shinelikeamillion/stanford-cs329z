@@ -20,7 +20,7 @@ title: 学习进度
 | [L08](./lectures/lecture-08.md) | Multi-Agent Systems | 完成 | ☐ | — | ☐ | — |
 | [L09](./lectures/lecture-09.md) | Optimization（选读） | 完成 | ☐ | — | ☐ | — |
 | [L10](./lectures/lecture-10.md) | 嘉宾：Terminal-Bench | 完成 | ☐ | — | ☐ | — |
-| [L11](./lectures/lecture-11.md) | What Data Do Agents Need?（选读） | 占位 | ☐ | — | ☐ | — |
+| [L11](./lectures/lecture-11.md) | What Data Do Agents Need?（选读） | 完成 | ☐ | — | ☐ | — |
 | [L12](./lectures/lecture-12.md) | Data Selection & Quality（选读） | 占位 | ☐ | — | ☐ | — |
 | [L13](./lectures/lecture-13.md) | Evaluation Fundamentals | 占位 | ☐ | — | ☐ | — |
 | [L14](./lectures/lecture-14.md) | 炉边谈话：Andrew Ng | 占位 | — | — | — | — |

@@ -46,7 +46,7 @@ title: 课程大纲与日程
 | [L08](./lectures/lecture-08.md) | 10/19 一 | Multi-Agent Systems | 课件、视频 | 完成 |
 | [L09](./lectures/lecture-09.md) | 10/21 三 | Optimization | 课件、视频 | 完成 |
 | [L10](./lectures/lecture-10.md) | 10/26 一 | 嘉宾：Terminal-Bench | 课件、视频 | 完成 |
-| [L11](./lectures/lecture-11.md) | 10/28 三 | What Data Do Agents Need? | 课件 | 占位 |
+| [L11](./lectures/lecture-11.md) | 10/28 三 | What Data Do Agents Need? | 课件、视频 | 完成 |
 | [L12](./lectures/lecture-12.md) | 11/2 一 | Data Selection & Quality | 课件 | 占位 |
 | [L13](./lectures/lecture-13.md) | 11/4 三 | Evaluation Fundamentals & Benchmark Design | 课件 | 占位 |
 | [L14](./lectures/lecture-14.md) | 11/9 一 | 炉边谈话：Andrew Ng | 无课件、无公开视频 | 占位 |
