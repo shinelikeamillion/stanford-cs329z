@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L09）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L10）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -62,6 +62,7 @@ title: 术语表
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
+| Evaluation harness | 评测框架 | 端到端运行评测的基础设施：准备环境、运行 agent、调用验证器、记录结果 | [L10](./lectures/lecture-10.md) |
 | Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | GAE | 广义优势估计 | PPO 中结合价值模型估计每个 token 的优势 | [L09](./lectures/lecture-09.md) |
@@ -74,6 +75,7 @@ title: 术语表
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
 | GRPO | 组相对策略优化 | 去掉价值模型的 RL 算法：对同一 prompt 采样一组输出，用组内奖励的 z 分数作优势 | [L09](./lectures/lecture-09.md) |
 | Handoff | 交接 | 把控制权和相关上下文交给另一个 agent，由它接着与用户交互 | [L08](./lectures/lecture-08.md) |
+| Harbor | Harbor | Terminal-Bench 团队的评测驱动开发框架，可在任意沙箱中并行运行任意 agent、模型和任务 | [L10](./lectures/lecture-10.md) |
 | HarnessTax | — | 同一个模型换不同 harness 时成功率与成本的差异 | [L05](./lectures/lecture-05.md) |
 | Hit@k / Failed@k | 命中率 / 失败率 | top k 中至少有一篇相关段落的问题比例 / 一篇都没有的问题比例，两者之和为 1 | [L03](./lectures/lecture-03.md) |
 | HNSW（Hierarchical Navigable Small World） | 分层可导航小世界图 | 多层邻近图索引：从稀疏的顶层开始贪心下降，约 log N 跳，召回高 | [L03](./lectures/lecture-03.md) |
@@ -118,6 +120,7 @@ title: 术语表
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
 | On-policy distillation | 在线策略蒸馏 | 学生自己采样，教师对每个 token 打分（反向 KL），兼具 on-policy 和密集信号 | [L09](./lectures/lecture-09.md) |
 | OPRO | OPRO | 把历史指令及其得分交给 LLM，让它写出新指令的优化方法 | [L09](./lectures/lecture-09.md) |
+| Oracle solution | 参考解 | 任务自带的标准解法脚本，用来调试环境和验证器 | [L10](./lectures/lecture-10.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
 | Over-personalization | 过度个性化 | 模型过于急切地使用记忆中的偏好，在不相关的场合硬套 | [L07](./lectures/lecture-07.md) |
@@ -149,6 +152,7 @@ title: 术语表
 | Reranking | 重排 | 对第一阶段检索得到的候选短名单用更强的模型（如 cross-encoder）重新排序 | [L03](./lectures/lecture-03.md) |
 | REST API | — | 面向人的 HTTP 接口：端点 + 文档，GET / POST / PUT / DELETE，没有给模型用的机器可读契约 | [L04](./lectures/lecture-04.md) |
 | Retriever–reader | 检索器–阅读器 | 检索器从大文档集合取出 top-K 段落，阅读器在这些段落上做阅读理解并给出答案 | [L03](./lectures/lecture-03.md) |
+| Reward hacking | 奖励作弊 | agent 不完成真实任务，而是利用验证器或环境的漏洞拿分 | [L10](./lectures/lecture-10.md) |
 | ReWOO | — | 先一次性写出带变量的完整计划，再执行工具、最后综合作答，不在每步回看观察 | [L06](./lectures/lecture-06.md) |
 | RLVR | 可验证奖励强化学习 | 用可程序化验证的奖励（单测、证明、精确匹配、系统状态）做强化学习 | [L02](./lectures/lecture-02.md) |
 | Robustness | 鲁棒性 | prompt、工具等出现小而真实的变化时，agent 的表现是否稳定 | [L01](./lectures/lecture-01.md) |
@@ -171,6 +175,7 @@ title: 术语表
 | τ-bench | — | 工具–agent–用户三方交互评测：模拟用户 + 领域政策 + 数据库终态评分，用 pass^k | [L04](./lectures/lecture-04.md) |
 | Temperature | 温度 | 对 logits 做缩放的采样参数；T 小更确定，T 大更多样 | [L02](./lectures/lecture-02.md) |
 | Temporal activity / workflow | Temporal 活动 / 工作流 | activity 是可失败、可重试的功能单元；workflow 是把 activity 串起来的确定性编排 | [L05](./lectures/lecture-05.md) |
+| Terminal-Bench | Terminal-Bench | 在真实命令行环境中测试 agent 完成困难任务的基准 | [L10](./lectures/lecture-10.md) |
 | Test-time scaling | 推理时扩展 | 多花推理算力换质量：长 CoT、推理等级、重复采样、自洽性 | [L02](./lectures/lecture-02.md) |
 | TextGrad | TextGrad | 把 LLM 的文字反馈当作 “梯度”，沿系统中的 prompt 反向传播 | [L09](./lectures/lecture-09.md) |
 | Thought | 思考 | ReAct 轨迹里的内部推理步骤 | [L01](./lectures/lecture-01.md) |
@@ -179,6 +184,8 @@ title: 术语表
 | Toolformer | — | 让语言模型自监督地学会何时、如何调用 API 的方法 | [L01](./lectures/lecture-01.md) |
 | ToolkenGPT | — | 把每个工具表示成一个新 token（toolken）并只训练其嵌入，触发后切到工具模式补参数 | [L04](./lectures/lecture-04.md) |
 | tools/list / tools/call | — | MCP 中发现工具与执行工具的 JSON-RPC 方法 | [L04](./lectures/lecture-04.md) |
+| Trial | 试验 | 对一个评测任务的一次尝试 | [L10](./lectures/lecture-10.md) |
+| Verifier | 验证器 | 根据环境最终状态给 agent 表现打分的逻辑，可以是程序化检查或 LLM 评审 | [L10](./lectures/lecture-10.md) |
 | Workflow | 工作流 | 由代码固定步骤的 LLM 系统，区别于由 LLM 决定步骤的 agent | [L01](./lectures/lecture-01.md) |
 | Working memory | 工作记忆 | agent 当前看到并在推理的内容，通常就是上下文窗口 | [L07](./lectures/lecture-07.md) |
 | Worktree isolation | 工作树隔离 | 给每个 agent 独立的 checkout 和分支，完成后再合并并测试 | [L08](./lectures/lecture-08.md) |

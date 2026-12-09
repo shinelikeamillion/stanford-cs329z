@@ -45,7 +45,7 @@ title: 课程大纲与日程
 | [L07](./lectures/lecture-07.md) | 10/14 三 | Agent Memory Architectures | 课件、视频 | 完成 |
 | [L08](./lectures/lecture-08.md) | 10/19 一 | Multi-Agent Systems | 课件、视频 | 完成 |
 | [L09](./lectures/lecture-09.md) | 10/21 三 | Optimization | 课件、视频 | 完成 |
-| [L10](./lectures/lecture-10.md) | 10/26 一 | 嘉宾：Terminal-Bench | 课件 | 占位 |
+| [L10](./lectures/lecture-10.md) | 10/26 一 | 嘉宾：Terminal-Bench | 课件、视频 | 完成 |
 | [L11](./lectures/lecture-11.md) | 10/28 三 | What Data Do Agents Need? | 课件 | 占位 |
 | [L12](./lectures/lecture-12.md) | 11/2 一 | Data Selection & Quality | 课件 | 占位 |
 | [L13](./lectures/lecture-13.md) | 11/4 三 | Evaluation Fundamentals & Benchmark Design | 课件 | 占位 |

@@ -4,7 +4,7 @@ title: 讲义笔记总览
 
 # 讲义笔记总览
 
-每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L09 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
+每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L10 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
 
 ## 每页的固定结构
 
@@ -30,7 +30,7 @@ title: 讲义笔记总览
 | [L07](./lecture-07.md) | 2026-10-14 | Agent Memory Architectures | 完成 |
 | [L08](./lecture-08.md) | 2026-10-19 | Multi-Agent Systems | 完成 |
 | [L09](./lecture-09.md) | 2026-10-21 | Optimization | 完成 |
-| [L10](./lecture-10.md) | 2026-10-26 | 嘉宾：Terminal-Bench | 占位 |
+| [L10](./lecture-10.md) | 2026-10-26 | 嘉宾：Terminal-Bench | 完成 |
 | [L11](./lecture-11.md) | 2026-10-28 | What Data Do Agents Need? | 占位 |
 | [L12](./lecture-12.md) | 2026-11-02 | Data Selection & Quality | 占位 |
 | [L13](./lecture-13.md) | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | 占位 |
