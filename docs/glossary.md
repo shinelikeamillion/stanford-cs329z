@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L11）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L12）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -53,12 +53,14 @@ title: 术语表
 | Darwin Gödel Machine (DGM) | 达尔文哥德尔机 | agent 修改自身代码，并从存档中按表现和子代数挑父代做开放式进化 | [L09](./lectures/lecture-09.md) |
 | Decode | 解码阶段 | 逐 token 生成，每步复用 KV cache，受显存带宽限制 | [L02](./lectures/lecture-02.md) |
 | Decoder-only Transformer | 仅解码器 Transformer | 嵌入加位置信息，经 N 个（因果自注意力 + 前馈）块，再接 LM head；现代 LLM 的主流结构 | [L02](./lectures/lecture-02.md) |
+| Difficulty screening | 难度筛选 | 只保留模型多次尝试中有时能解出的任务（如 4 次中 1–3 次），去掉全对或全错的 | [L12](./lectures/lecture-12.md) |
 | DPR（Dense Passage Retrieval） | 稠密段落检索 | 两个 BERT 分别编码问题和段落，用内积打分，以对比损失训练 | [L03](./lectures/lecture-03.md) |
 | DSPy module | DSPy 模块 | 把 signature 与程序逻辑组合成可调用的函数，如 Predict、ChainOfThought、ReAct | [L05](./lectures/lecture-05.md) |
 | DSPy optimizer | DSPy 优化器 | 给定数据和指标，自动改进程序的 prompt 或权重，如 GEPA | [L05](./lectures/lecture-05.md) |
 | DSPy signature | DSPy 签名 | 用带类型的输入输出字段声明一个 LM 调用，由框架翻译成 prompt | [L02](./lectures/lecture-02.md) |
 | Durable execution | 持久执行 | 把每一步的结果记录在服务端，进程崩溃后重放 workflow、已完成的步骤不重跑（Temporal） | [L05](./lectures/lecture-05.md) |
 | DyLAN | DyLAN | 按 agent 重要性分数组队、运行时动态淘汰 agent 并提前停止的动态多 agent 架构 | [L08](./lectures/lecture-08.md) |
+| Dynamic sampling (DAPO) | 动态采样 | 持续采样直到批次里都是奖励有对有错的 prompt，避免零梯度 | [L12](./lectures/lecture-12.md) |
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Environment (agent data) | 环境 | 任务 + 沙箱 + 验证器，用于 RL 练习的 agent 数据 | [L11](./lectures/lecture-11.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
@@ -118,6 +120,7 @@ title: 术语表
 | Multi-head attention | 多头注意力 | 多组 W_Q / W_K / W_V 并行计算注意力，拼接后用 W_O 投影回模型维度 | [L02](./lectures/lecture-02.md) |
 | nDCG@k | 归一化折损累计增益 | 按排名位置对相关性打折扣的排序质量指标，再除以理想排序的 DCG | [L03](./lectures/lecture-03.md) |
 | Needle in a haystack | 大海捞针测试 | 在不同长度、不同深度的长上下文里埋一句事实，测模型能否取回 | [L04](./lectures/lecture-04.md) |
+| Negative-aware training (NAT) | 带失败标签的训练 | 用前缀或后缀标明轨迹成功或失败，让失败轨迹也能用于训练 | [L12](./lectures/lecture-12.md) |
 | Nucleus sampling（top-p） | 核采样 | 在累计概率刚好超过 p 的最小 token 集合里采样 | [L02](./lectures/lecture-02.md) |
 | Observability | 可观测性 | 记录模型调用、工具调用、状态变化和错误，用于调试与监控（MLflow、LangSmith、Langfuse） | [L05](./lectures/lecture-05.md) |
 | Observation masking | 观察遮蔽 | 直接截断或隐藏旧的工具输出，而不是用 LLM 摘要来压缩上下文 | [L06](./lectures/lecture-06.md) |
@@ -165,6 +168,7 @@ title: 术语表
 | RRF（Reciprocal Rank Fusion） | 倒数排名融合 | 按 1/(k + 名次) 融合多份排序列表，k = 60；不需要按语料调参 | [L03](./lectures/lecture-03.md) |
 | Search-R1 | — | 用强化学习（PPO / GRPO）训练 LLM 在推理中多轮调用搜索引擎的方法 | [L03](./lectures/lecture-03.md) |
 | Self-Consistency（SC） | 自洽性 | 采样多条 CoT 推理路径，选最一致的最终答案 | [L01](./lectures/lecture-01.md) |
+| Self-evolving curriculum | 自进化课程 | 从模型失败的尝试中生成新训练任务，随模型进步调整任务池（WebRL） | [L12](./lectures/lecture-12.md) |
 | Self-RAG | 自我反思式 RAG | 训练模型按需检索，并对检索段落和生成片段做相关性、支持度等自我评判 | [L03](./lectures/lecture-03.md) |
 | Semantic memory | 语义记忆 | 存储知识的记忆；写入常由 LLM 对事件做推理得到 | [L01](./lectures/lecture-01.md) |
 | SFT | 监督微调 | 用示范数据（如教师模型的轨迹）按交叉熵训练模型 | [L09](./lectures/lecture-09.md) |
@@ -193,7 +197,9 @@ title: 术语表
 | tools/list / tools/call | — | MCP 中发现工具与执行工具的 JSON-RPC 方法 | [L04](./lectures/lecture-04.md) |
 | Trajectory | 轨迹 | agent 解决任务的完整记录（思考、动作、观察……提交），可用于 SFT | [L11](./lectures/lecture-11.md) |
 | Trial | 试验 | 对一个评测任务的一次尝试 | [L10](./lectures/lecture-10.md) |
+| Underspecified task | 欠规范任务 | 题面没有写清要求，或测试检查题面中没有的细节，导致错误奖励 | [L12](./lectures/lecture-12.md) |
 | Verifier | 验证器 | 根据环境最终状态给 agent 表现打分的逻辑，可以是程序化检查或 LLM 评审 | [L10](./lectures/lecture-10.md) |
 | Workflow | 工作流 | 由代码固定步骤的 LLM 系统，区别于由 LLM 决定步骤的 agent | [L01](./lectures/lecture-01.md) |
 | Working memory | 工作记忆 | agent 当前看到并在推理的内容，通常就是上下文窗口 | [L07](./lectures/lecture-07.md) |
 | Worktree isolation | 工作树隔离 | 给每个 agent 独立的 checkout 和分支，完成后再合并并测试 | [L08](./lectures/lecture-08.md) |
+| Zero-variance group | 零方差组 | 一组 rollout 的奖励全相同，优势全为零，对 GRPO 类 RL 没有学习信号 | [L12](./lectures/lecture-12.md) |
