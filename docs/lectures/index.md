@@ -4,7 +4,7 @@ title: 讲义笔记总览
 
 # 讲义笔记总览
 
-每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L13、L15 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
+每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L13、L15、L17 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
 
 ## 每页的固定结构
 
@@ -37,6 +37,6 @@ title: 讲义笔记总览
 | [L14](./lecture-14.md) | 2026-11-09 | 炉边谈话：Andrew Ng | 占位 |
 | [L15](./lecture-15.md) | 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | 完成 |
 | [L16](./lecture-16.md) | 2026-11-16 | 嘉宾：SWE-bench | 占位 |
-| [L17](./lecture-17.md) | 2026-11-18 | Agent Safety & Guardrails | 占位 |
+| [L17](./lecture-17.md) | 2026-11-18 | Agent Safety & Guardrails | 完成 |
 | [L18](./lecture-18.md) | 2026-11-30 | Coding & Software Agents | 占位 |
 | [L19](./lecture-19.md) | 2026-12-02 | Personal Agents | 占位 |

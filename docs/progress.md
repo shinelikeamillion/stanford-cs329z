@@ -26,7 +26,7 @@ title: 学习进度
 | [L14](./lectures/lecture-14.md) | 炉边谈话：Andrew Ng | 占位 | — | — | — | — |
 | [L15](./lectures/lecture-15.md) | LLM-as-Judge | 完成 | ☐ | — | ☐ | — |
 | [L16](./lectures/lecture-16.md) | 嘉宾：SWE-bench | 占位 | — | — | ☐ | — |
-| [L17](./lectures/lecture-17.md) | Agent Safety & Guardrails | 占位 | — | — | ☐ | — |
+| [L17](./lectures/lecture-17.md) | Agent Safety & Guardrails | 完成 | — | — | ☐ | — |
 | [L18](./lectures/lecture-18.md) | Coding & Software Agents | 占位 | — | — | ☐ | — |
 | [L19](./lectures/lecture-19.md) | Personal Agents | 占位 | — | — | ☐ | — |
 

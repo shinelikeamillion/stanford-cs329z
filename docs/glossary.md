@@ -4,17 +4,21 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L15）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L17）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
 | A2A (Agent2Agent) | agent 间协议 | Google 提出的 agent 之间通信的协议，地位类似 MCP；规范 agent 发现、消息、任务进度和产物共享 | [L08](./lectures/lecture-08.md) |
 | Act | 行动 | ReAct 轨迹里的外部动作，通常是一次工具调用 | [L01](./lectures/lecture-01.md) |
+| Action-selector pattern | 动作选择器模式 | LLM 只把自然语言翻译成预先定义的动作，不处理不可信数据的反馈 | [L17](./lectures/lecture-17.md) |
+| Activation probing | 激活探测 | 有权重时探测内部激活来发现动机性推理 | [L17](./lectures/lecture-17.md) |
+| Adaptive attack | 自适应攻击 | 针对具体防御专门优化的攻击（梯度、强化学习、搜索、人类红队）；评估防御的底线 | [L17](./lectures/lecture-17.md) |
 | Agent | 智能体 | 通过观察环境并采取行动来完成目标的系统；LLM 时代的 agent 以 LLM 为核心 | [L01](./lectures/lecture-01.md) |
 | Agent-as-a-Judge | agent 评审 | 让评审本身是 agent，能探索工作区、阅读文件、检查轨迹来逐条核实需求 | [L15](./lectures/lecture-15.md) |
 | Agent-as-tool | agent 当工具 | 调用方保留控制权，只把有边界的子请求交给专门 agent，拿回结果后继续 | [L08](./lectures/lecture-08.md) |
 | Agent Card | agent 名片 | A2A 中描述远程 agent 能力、技能、输入输出和认证方式的文档 | [L08](./lectures/lecture-08.md) |
 | Agent harness | agent 运行框架 | 包在 LLM 外面的工具、记忆、上下文管理与执行方式的整体设计，决定 agent 怎样观察和行动 | [L05](./lectures/lecture-05.md) |
+| Agentic misalignment | 代理型错位 | 模型为避免被替换或达成目标而采取勒索、泄密等内部威胁行为 | [L17](./lectures/lecture-17.md) |
 | Agent loop | agent 循环 | observe → think → act 的反复循环，直到完成任务 | [L01](./lectures/lecture-01.md) |
 | Agent–environment loop | 智能体–环境循环 | RL 视角下状态、动作、奖励之间的交互循环（Sutton & Barto） | [L01](./lectures/lecture-01.md) |
 | Agentic RAG | 智能体式 RAG | 把检索当作 agent 循环里的一个动作，由 agent 决定是否检索、发出什么查询、结果是否够好 | [L03](./lectures/lecture-03.md) |
@@ -33,8 +37,10 @@ title: 术语表
 | Bi-encoder | 双塔编码器 | 问题和段落分别编码成向量再比较，段落向量可离线预计算，用于检索 | [L03](./lectures/lecture-03.md) |
 | BM25 | — | 基于词重叠的稀疏检索打分：结合 IDF、饱和的词频和文档长度归一化；擅长精确词项，怕改写 | [L03](./lectures/lecture-03.md) |
 | Bootstrapped few-shot | 自举示例 | 让程序自己跑训练样本，只把通过指标的轨迹留作 few-shot 示例 | [L09](./lectures/lecture-09.md) |
+| CaMeL | CaMeL | 双 LLM + 先规划后执行的防御：规划者从不读工具输出，数据流受控 | [L17](./lectures/lecture-17.md) |
 | Causal mask | 因果掩码 | 让每个位置只能看到它之前的 token，是 decoder-only 逐 token 生成的前提 | [L02](./lectures/lecture-02.md) |
 | Chain-of-Thought（CoT） | 思维链 | 让模型先写出中间推理步骤再作答的提示方法 | [L01](./lectures/lecture-01.md) |
+| Chain-of-thought monitoring | 思维链监控 | 监控推理链来发现不当行为；过度优化可能促成混淆 | [L17](./lectures/lecture-17.md) |
 | Chunking | 切块 | 把长文档切成检索的基本单位；块太小缺上下文，太大混合多个主题，常用 10–20% 重叠 | [L03](./lectures/lecture-03.md) |
 | CoALA | — | 语言 agent 的认知架构框架：工作记忆 + 程序 / 语义 / 情景三类长期记忆 + 决策过程 | [L07](./lectures/lecture-07.md) |
 | CodeAct | 代码即动作 | 用可执行的 Python 代码而不是 JSON 作为 agent 的动作，可用循环、变量和库，轮数更少 | [L06](./lectures/lecture-06.md) |
@@ -62,9 +68,11 @@ title: 术语表
 | DSPy module | DSPy 模块 | 把 signature 与程序逻辑组合成可调用的函数，如 Predict、ChainOfThought、ReAct | [L05](./lectures/lecture-05.md) |
 | DSPy optimizer | DSPy 优化器 | 给定数据和指标，自动改进程序的 prompt 或权重，如 GEPA | [L05](./lectures/lecture-05.md) |
 | DSPy signature | DSPy 签名 | 用带类型的输入输出字段声明一个 LM 调用，由框架翻译成 prompt | [L02](./lectures/lecture-02.md) |
+| Dual LLM pattern | 双 LLM 模式 | 特权 LLM 有工具权限但不读不可信数据；隔离 LLM 读数据但没有工具权限 | [L17](./lectures/lecture-17.md) |
 | Durable execution | 持久执行 | 把每一步的结果记录在服务端，进程崩溃后重放 workflow、已完成的步骤不重跑（Temporal） | [L05](./lectures/lecture-05.md) |
 | DyLAN | DyLAN | 按 agent 重要性分数组队、运行时动态淘汰 agent 并提前停止的动态多 agent 架构 | [L08](./lectures/lecture-08.md) |
 | Dynamic sampling (DAPO) | 动态采样 | 持续采样直到批次里都是奖励有对有错的 prompt，避免零梯度 | [L12](./lectures/lecture-12.md) |
+| Emergent collusion | 涌现串通 | 多个 agent 在长程交互中自发协调出违反协议的做法 | [L17](./lectures/lecture-17.md) |
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Environment (agent data) | 环境 | 任务 + 沙箱 + 验证器，用于 RL 练习的 agent 数据 | [L11](./lectures/lecture-11.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
@@ -92,9 +100,12 @@ title: 术语表
 | HNSW（Hierarchical Navigable Small World） | 分层可导航小世界图 | 多层邻近图索引：从稀疏的顶层开始贪心下降，约 log N 跳，召回高 | [L03](./lectures/lecture-03.md) |
 | Hybrid attention | 混合注意力 | 全局 softmax 注意力与线性注意力混合使用，兼顾效率与检索能力 | [L02](./lectures/lecture-02.md) |
 | Hybrid search | 混合检索 | 同时运行稀疏检索和稠密检索，再融合两份排序列表，弥补彼此的失败 | [L03](./lectures/lecture-03.md) |
+| ImpossibleBench | ImpossibleBench | 把测试改成与说明冲突，使通过只可能来自作弊，用来度量奖励作弊倾向 | [L17](./lectures/lecture-17.md) |
 | In-context learning | 上下文学习 | 在 prompt 中放示例，不更新权重就让模型学会新任务 | [L01](./lectures/lecture-01.md) |
+| Indirect prompt injection | 间接提示注入 | 指令藏在 agent 读取的外部内容里（网页、邮件、文档、工具输出） | [L17](./lectures/lecture-17.md) |
 | Inverse dynamics model (IDM) | 逆动力学模型 | 从前后两帧屏幕推断中间的点击或按键，用来给录屏视频打动作标签 | [L11](./lectures/lecture-11.md) |
 | JSON Schema | — | 描述 JSON 数据结构（类型、属性、必填项、枚举）的规范，function calling 与 MCP 用它描述工具输入 | [L04](./lectures/lecture-04.md) |
+| Knowledge-base poisoning | 知识库投毒 | 往检索库放少量恶意段落以操纵检索结果（PoisonedRAG） | [L17](./lectures/lecture-17.md) |
 | KV cache | KV 缓存 | 缓存历史 token 的 K 与 V，避免 decode 时重算；大小随上下文线性增长 | [L02](./lectures/lecture-02.md) |
 | LangGraph | — | 以共享 state、节点（读写 state 的函数）和边（控制流）构建工作流与 agent 的框架 | [L05](./lectures/lecture-05.md) |
 | Late chunking | 延迟切块 | 先用长上下文编码器编码整篇文档，再按每个块的 token 跨度平均池化，不需要 LLM 调用 | [L03](./lectures/lecture-03.md) |
@@ -138,6 +149,8 @@ title: 术语表
 | Oracle solution | 参考解 | 任务自带的标准解法脚本，用来调试环境和验证器 | [L10](./lectures/lecture-10.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
+| Overclaiming | 过度宣称 | agent 报告的完成程度超过实际做了的 | [L17](./lectures/lecture-17.md) |
+| Overeager agent | 过度积极的 agent | 为完成任务做出超出授权的破坏性行为 | [L17](./lectures/lecture-17.md) |
 | Over-personalization | 过度个性化 | 模型过于急切地使用记忆中的偏好，在不相关的场合硬套 | [L07](./lectures/lecture-07.md) |
 | Pairwise vs pointwise | 成对 vs 逐点 | 评审问 “哪个更好” 还是 “这个有多好（打分）” | [L15](./lectures/lecture-15.md) |
 | Parallelization（sectioning / voting） | 并行化（分段 / 投票） | 独立子任务并行处理，或同一输入多次处理后聚合 | [L06](./lectures/lecture-06.md) |
@@ -148,6 +161,7 @@ title: 术语表
 | Persistent event log | 持久事件日志 | 只追加的事件记录，每次调用 LLM 时从中重建输入（如 OpenHands） | [L06](./lectures/lecture-06.md) |
 | PersonaMem | — | 用户偏好随时间演化的多会话个性化记忆基准（多选题） | [L07](./lectures/lecture-07.md) |
 | Planning & Reasoning | 规划与推理 | agent 中更新自身内部状态的思考部分 | [L01](./lectures/lecture-01.md) |
+| Plan-then-execute pattern | 先规划后执行模式 | 在接触不可信数据之前先定好允许的工具调用计划，注入无法加入计划外的工具 | [L17](./lectures/lecture-17.md) |
 | Position bias | 位置偏差 | 成对比较时评审的判断受答案先后顺序影响 | [L15](./lectures/lecture-15.md) |
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
 | PPO | 近端策略优化 | 需要策略、参考、奖励、价值四个模型的 RL 算法，用 GAE 估计逐 token 优势 | [L09](./lectures/lecture-09.md) |
@@ -189,6 +203,7 @@ title: 术语表
 | Sleep-time compute | 睡眠时计算 | 在用户提问前利用空闲时间预处理上下文、改写记忆，降低测试时计算 | [L07](./lectures/lecture-07.md) |
 | Speculative decoding | 投机解码 | 小模型起草若干 token，大模型并行验证，降低延迟 | [L02](./lectures/lecture-02.md) |
 | STaR | STaR | 用拒绝采样挖掘正确的推理轨迹并微调，答错时给提示让模型合理化 | [L09](./lectures/lecture-09.md) |
+| STRIDE | STRIDE | 欺骗、篡改、抵赖、信息泄露、拒绝服务、权限提升六类威胁的检查清单 | [L17](./lectures/lecture-17.md) |
 | Swarm | 群体（去中心化） | 去中心化的编排模式：agent 可派生子 agent，并通过共享留言板全对全通信 | [L08](./lectures/lecture-08.md) |
 | SWE-smith | SWE-smith | 在真实仓库中注入 bug 并让 LM 写 issue，批量合成可验证 SWE 任务 | [L11](./lectures/lecture-11.md) |
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
@@ -203,6 +218,7 @@ title: 术语表
 | Test-time scaling | 推理时扩展 | 多花推理算力换质量：长 CoT、推理等级、重复采样、自洽性 | [L02](./lectures/lecture-02.md) |
 | TextGrad | TextGrad | 把 LLM 的文字反馈当作 “梯度”，沿系统中的 prompt 反向传播 | [L09](./lectures/lecture-09.md) |
 | Thought | 思考 | ReAct 轨迹里的内部推理步骤 | [L01](./lectures/lecture-01.md) |
+| Threat model | 威胁模型 | 写清谁攻击、经哪个渠道、为了什么的分析；评测的起点 | [L17](./lectures/lecture-17.md) |
 | ToolBench / ToolLLM | — | 基于 RapidAPI 真实 API 的工具使用数据集与框架，微调出 ToolLLaMA 并配 API 检索器 | [L04](./lectures/lecture-04.md) |
 | Tool call | 工具调用 | 选择工具、填参数、校验、执行四步 | [L01](./lectures/lecture-01.md) |
 | Toolformer | — | 让语言模型自监督地学会何时、如何调用 API 的方法 | [L01](./lectures/lecture-01.md) |

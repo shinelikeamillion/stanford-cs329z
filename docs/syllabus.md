@@ -52,7 +52,7 @@ title: 课程大纲与日程
 | [L14](./lectures/lecture-14.md) | 11/9 一 | 炉边谈话：Andrew Ng | 无课件、无公开视频 | 占位 |
 | [L15](./lectures/lecture-15.md) | 11/11 三 | LLM-as-Judge & Evaluation Infrastructure | 课件、视频 | 完成 |
 | [L16](./lectures/lecture-16.md) | 11/16 一 | 嘉宾：SWE-bench | 暂无 | 占位 |
-| [L17](./lectures/lecture-17.md) | 11/18 三 | Agent Safety & Guardrails | 暂无 | 占位 |
+| [L17](./lectures/lecture-17.md) | 11/18 三 | Agent Safety & Guardrails | 课件、视频 | 完成 |
 | — | 11/23、11/25 | 感恩节，停课 | — | — |
 | [L18](./lectures/lecture-18.md) | 11/30 一 | Coding & Software Agents | 暂无 | 占位 |
 | [L19](./lectures/lecture-19.md) | 12/2 三 | Personal Agents | 暂无 | 占位 |
