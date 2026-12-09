@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L12）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L13）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -26,6 +26,8 @@ title: 术语表
 | AutoGen | AutoGen | 把多 agent 协作组织成对话模式（顺序、嵌套、群聊、层级）的框架 | [L08](./lectures/lecture-08.md) |
 | Autoresearch | 自动研究 | 让 agent 在仓库里循环提出改动、跑实验、保留变好的、回滚变差的并记录发现 | [L09](./lectures/lecture-09.md) |
 | Beam search | 束搜索 | 同时保留若干条得分最高的候选序列并逐步扩展的解码策略 | [L02](./lectures/lecture-02.md) |
+| Benchmark | 基准 | 一组任务或 prompt 加上报告表现的指标，用来衡量系统是否变好；agent 基准 = 任务定义 + 评测协议 | [L13](./lectures/lecture-13.md) |
+| Benchmark lifecycle | 基准生命周期 | 提出 → 改进 → 饱和 → 被替代 | [L13](./lectures/lecture-13.md) |
 | BFCL（Berkeley Function-Calling Leaderboard） | 伯克利函数调用排行榜 | 用 AST 离线、真实执行、多轮状态三种方式评测工具调用，并测相关性检测 | [L04](./lectures/lecture-04.md) |
 | Bi-encoder | 双塔编码器 | 问题和段落分别编码成向量再比较，段落向量可离线预计算，用于检索 | [L03](./lectures/lecture-03.md) |
 | BM25 | — | 基于词重叠的稀疏检索打分：结合 IDF、饱和的词频和文档长度归一化；擅长精确词项，怕改写 | [L03](./lectures/lecture-03.md) |
@@ -54,6 +56,7 @@ title: 术语表
 | Decode | 解码阶段 | 逐 token 生成，每步复用 KV cache，受显存带宽限制 | [L02](./lectures/lecture-02.md) |
 | Decoder-only Transformer | 仅解码器 Transformer | 嵌入加位置信息，经 N 个（因果自注意力 + 前馈）块，再接 LM head；现代 LLM 的主流结构 | [L02](./lectures/lecture-02.md) |
 | Difficulty screening | 难度筛选 | 只保留模型多次尝试中有时能解出的任务（如 4 次中 1–3 次），去掉全对或全错的 | [L12](./lectures/lecture-12.md) |
+| Discriminative (benchmark) | 有区分度 | 基准能把不同系统的分数拉开，暴露细粒度差异 | [L13](./lectures/lecture-13.md) |
 | DPR（Dense Passage Retrieval） | 稠密段落检索 | 两个 BERT 分别编码问题和段落，用内积打分，以对比损失训练 | [L03](./lectures/lecture-03.md) |
 | DSPy module | DSPy 模块 | 把 signature 与程序逻辑组合成可调用的函数，如 Predict、ChainOfThought、ReAct | [L05](./lectures/lecture-05.md) |
 | DSPy optimizer | DSPy 优化器 | 给定数据和指标，自动改进程序的 prompt 或权重，如 GEPA | [L05](./lectures/lecture-05.md) |
@@ -66,6 +69,7 @@ title: 术语表
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
 | Evaluation harness | 评测框架 | 端到端运行评测的基础设施：准备环境、运行 agent、调用验证器、记录结果 | [L10](./lectures/lecture-10.md) |
+| Evaluation protocol | 评测协议 | 与具体基准无关的 agent 运行参数：尝试次数、终止条件、模型配置、harness、工具、汇总方式 | [L13](./lectures/lecture-13.md) |
 | Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | GAE | 广义优势估计 | PPO 中结合价值模型估计每个 token 的优势 | [L09](./lectures/lecture-09.md) |
@@ -74,6 +78,7 @@ title: 术语表
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
 | Global entropy (GlobalE) | 全局熵 | Lu et al. 用探测集上预测标签分布的熵来挑选 few-shot 示例顺序 | [L09](./lectures/lecture-09.md) |
 | G-Memory | G-Memory | 为多 agent 系统设计的三层图记忆：洞见图、查询图、交互图 | [L08](./lectures/lecture-08.md) |
+| Goodhart's law | 古德哈特定律 | 指标一旦成为目标，就不再是好指标 | [L13](./lectures/lecture-13.md) |
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
 | GRPO | 组相对策略优化 | 去掉价值模型的 RL 算法：对同一 prompt 采样一组输出，用组内奖励的 z 分数作优势 | [L09](./lectures/lecture-09.md) |
@@ -166,6 +171,7 @@ title: 术语表
 | Roofline model | Roofline 模型 | 用算术强度区分带宽受限与算力受限的性能模型 | [L02](./lectures/lecture-02.md) |
 | Routing | 路由 | 先对输入分类，再交给合适的模型或 prompt 处理 | [L06](./lectures/lecture-06.md) |
 | RRF（Reciprocal Rank Fusion） | 倒数排名融合 | 按 1/(k + 名次) 融合多份排序列表，k = 60；不需要按语料调参 | [L03](./lectures/lecture-03.md) |
+| Saturation | 饱和 | 模型分数接近基准上限、失去区分度的状态 | [L13](./lectures/lecture-13.md) |
 | Search-R1 | — | 用强化学习（PPO / GRPO）训练 LLM 在推理中多轮调用搜索引擎的方法 | [L03](./lectures/lecture-03.md) |
 | Self-Consistency（SC） | 自洽性 | 采样多条 CoT 推理路径，选最一致的最终答案 | [L01](./lectures/lecture-01.md) |
 | Self-evolving curriculum | 自进化课程 | 从模型失败的尝试中生成新训练任务，随模型进步调整任务池（WebRL） | [L12](./lectures/lecture-12.md) |
@@ -182,6 +188,7 @@ title: 术语表
 | Sycophancy | 谄媚 | 模型为了迎合用户而给出不真实的赞同或奉承 | [L01](./lectures/lecture-01.md) |
 | Synatra | Synatra | 用 LLM 把教程和网页离线改写成分步示范的合成轨迹方法 | [L11](./lectures/lecture-11.md) |
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
+| Task formulation | 任务定义 | 问题陈述 + 环境 + 验证方式 | [L13](./lectures/lecture-13.md) |
 | Task ledger | 任务账本 | 显式记录目标、计划、分派、依赖、进度和阻碍，用来引导多 agent 协调 | [L08](./lectures/lecture-08.md) |
 | τ-bench | — | 工具–agent–用户三方交互评测：模拟用户 + 领域政策 + 数据库终态评分，用 pass^k | [L04](./lectures/lecture-04.md) |
 | Temperature | 温度 | 对 logits 做缩放的采样参数；T 小更确定，T 大更多样 | [L02](./lectures/lecture-02.md) |

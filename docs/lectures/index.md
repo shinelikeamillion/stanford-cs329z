@@ -4,7 +4,7 @@ title: 讲义笔记总览
 
 # 讲义笔记总览
 
-每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L12 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
+每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L13 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
 
 ## 每页的固定结构
 
@@ -33,7 +33,7 @@ title: 讲义笔记总览
 | [L10](./lecture-10.md) | 2026-10-26 | 嘉宾：Terminal-Bench | 完成 |
 | [L11](./lecture-11.md) | 2026-10-28 | What Data Do Agents Need? | 完成 |
 | [L12](./lecture-12.md) | 2026-11-02 | Data Selection & Quality | 完成 |
-| [L13](./lecture-13.md) | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | 占位 |
+| [L13](./lecture-13.md) | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | 完成 |
 | [L14](./lecture-14.md) | 2026-11-09 | 炉边谈话：Andrew Ng | 占位 |
 | [L15](./lecture-15.md) | 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | 占位 |
 | [L16](./lecture-16.md) | 2026-11-16 | 嘉宾：SWE-bench | 占位 |
