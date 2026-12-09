@@ -5,6 +5,7 @@ date: "2026-11-09"
 status: placeholder
 theme: "Evaluation for Agentic Systems"
 speakers: "Andrew Ng, Diyi Yang"
+video: "https://youtu.be/aDHf1r6ZZRA"
 tags:
   - guest
   - fireside
@@ -18,7 +19,7 @@ tags:
 
 ## 本讲主题（官方日程）
 
-Diyi Yang 主持的炉边谈话，嘉宾 Andrew Ng（DeepLearning.AI、Coursera、Google Brain）。官网没有课件，也没有公开视频。
+Diyi Yang 主持的炉边谈话，嘉宾 Andrew Ng（DeepLearning.AI、Coursera、Google Brain）。官网没有课件；Stanford Online 已公开视频：[Andrew Ng on Building AI Agents](https://youtu.be/aDHf1r6ZZRA)。
 
 ## 官方阅读材料
 

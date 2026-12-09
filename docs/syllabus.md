@@ -49,9 +49,9 @@ title: 课程大纲与日程
 | [L11](./lectures/lecture-11.md) | 10/28 三 | What Data Do Agents Need? | 课件、视频 | 完成 |
 | [L12](./lectures/lecture-12.md) | 11/2 一 | Data Selection & Quality | 课件、视频 | 完成 |
 | [L13](./lectures/lecture-13.md) | 11/4 三 | Evaluation Fundamentals & Benchmark Design | 课件、视频 | 完成 |
-| [L14](./lectures/lecture-14.md) | 11/9 一 | 炉边谈话：Andrew Ng | 无课件、无公开视频 | 占位 |
+| [L14](./lectures/lecture-14.md) | 11/9 一 | 炉边谈话：Andrew Ng | 视频（无课件） | 占位 |
 | [L15](./lectures/lecture-15.md) | 11/11 三 | LLM-as-Judge & Evaluation Infrastructure | 课件、视频 | 完成 |
-| [L16](./lectures/lecture-16.md) | 11/16 一 | 嘉宾：SWE-bench | 暂无 | 占位 |
+| [L16](./lectures/lecture-16.md) | 11/16 一 | 嘉宾：SWE-bench | 视频（课件暂缺） | 占位 |
 | [L17](./lectures/lecture-17.md) | 11/18 三 | Agent Safety & Guardrails | 课件、视频 | 完成 |
 | — | 11/23、11/25 | 感恩节，停课 | — | — |
 | [L18](./lectures/lecture-18.md) | 11/30 一 | Coding & Software Agents | 课件、视频 | 完成 |

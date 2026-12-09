@@ -5,6 +5,7 @@ date: "2026-11-16"
 status: placeholder
 theme: "Evaluation for Agentic Systems"
 speakers: "Carlos Jimenez, Alexander Wettig"
+video: "https://youtu.be/heiGKFgvJvk"
 tags:
   - evaluation
   - benchmark
@@ -21,6 +22,10 @@ tags:
 ## 本讲主题（官方日程）
 
 Carlos Jimenez 与 Alexander Wettig（Anthropic），SWE-bench 作者，讲 coding 评测的演变与未来。
+
+## 视频
+
+Stanford Online 已公开视频：[How SWE-bench Was Built](https://youtu.be/heiGKFgvJvk)。课件 PDF 目前仍无法下载（2026-12-09 核对）。
 
 ## 官方阅读材料
 
