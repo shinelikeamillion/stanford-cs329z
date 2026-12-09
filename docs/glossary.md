@@ -4,7 +4,7 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L05）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L06）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ title: 术语表
 | Causal mask | 因果掩码 | 让每个位置只能看到它之前的 token，是 decoder-only 逐 token 生成的前提 | [L02](./lectures/lecture-02.md) |
 | Chain-of-Thought（CoT） | 思维链 | 让模型先写出中间推理步骤再作答的提示方法 | [L01](./lectures/lecture-01.md) |
 | Chunking | 切块 | 把长文档切成检索的基本单位；块太小缺上下文，太大混合多个主题，常用 10–20% 重叠 | [L03](./lectures/lecture-03.md) |
+| CodeAct | 代码即动作 | 用可执行的 Python 代码而不是 JSON 作为 agent 的动作，可用循环、变量和库，轮数更少 | [L06](./lectures/lecture-06.md) |
 | ColBERT | — | late interaction 检索模型：每个 token 一个向量，文档向量离线索引，打分时用 MaxSim | [L03](./lectures/lecture-03.md) |
 | Compaction | 压缩 | 上下文过长时重写或压缩，需要决定保留什么；丢得太多会丢失关键约束 | [L02](./lectures/lecture-02.md) |
 | Compound AI system | 复合 AI 系统 | LLM 加上检索器、工具、代码执行等其他部件组成的系统 | [L01](./lectures/lecture-01.md) |
@@ -36,6 +37,7 @@ title: 术语表
 | Contextual retrieval | 上下文化检索 | 嵌入前用 LLM 给每个块补一句说明它在整篇文档中位置的上下文，再配合混合检索 | [L03](./lectures/lecture-03.md) |
 | Contract Net Protocol | 合同网协议 | 1980 年提出的多 agent 任务协商协议：发布任务、投标、中标 | [L01](./lectures/lecture-01.md) |
 | CRAG（Corrective RAG） | 纠正式 RAG | 用检索评估器把检索文档分为 Correct / Ambiguous / Incorrect，并触发精炼、外部搜索等不同动作 | [L03](./lectures/lecture-03.md) |
+| CRITIC | — | 给验证器接上搜索、代码解释器等外部工具，让模型借助工具反馈自我纠正 | [L06](./lectures/lecture-06.md) |
 | Cross-encoder | 交叉编码器 | 把问题和段落拼接后一起编码、全注意力交互；准确但慢，只适合对短名单重排 | [L03](./lectures/lecture-03.md) |
 | Cross-entropy loss | 交叉熵损失 | 对真实下一 token 取 −log 概率，语言模型预训练的损失 | [L02](./lectures/lecture-02.md) |
 | Decode | 解码阶段 | 逐 token 生成，每步复用 KV cache，受显存带宽限制 | [L02](./lectures/lecture-02.md) |
@@ -48,6 +50,7 @@ title: 术语表
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
+| Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
 | GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
@@ -65,12 +68,14 @@ title: 术语表
 | Late chunking | 延迟切块 | 先用长上下文编码器编码整篇文档，再按每个块的 token 跨度平均池化，不需要 LLM 调用 | [L03](./lectures/lecture-03.md) |
 | Late interaction | 延迟交互 | 每个 token 保留一个向量，查询和文档分别编码，只在打分时交互（MaxSim） | [L03](./lectures/lecture-03.md) |
 | Linear attention | 线性注意力 | 去掉 softmax、改变结合顺序，用固定大小的状态递推，复杂度对长度是线性的 | [L02](./lectures/lecture-02.md) |
+| LLMCompiler | — | 先由规划器生成任务 DAG，再并行执行工具调用，必要时动态重规划 | [L06](./lectures/lecture-06.md) |
 | LLM Core | LLM 核心 | agent 骨架中负责生成思考与动作的语言模型 | [L01](./lectures/lecture-01.md) |
 | Lost in the middle | 中间迷失 | 位置偏差：放在上下文中间的内容更容易被模型忽略 | [L03](./lectures/lecture-03.md) |
 | MaxSim | 最大相似度打分 | ColBERT 的打分：对每个查询 token 取它与所有文档 token 的最大相似度，再求和 | [L03](./lectures/lecture-03.md) |
 | MCP host / client / server | MCP 主机 / 客户端 / 服务器 | AI 应用作为 host，为每个 server 建一个 client 保持专用连接；server 暴露工具等能力 | [L04](./lectures/lecture-04.md) |
 | MCP（Model Context Protocol） | 模型上下文协议 | 连接 AI 应用与数据、工具的标准化协议 | [L01](./lectures/lecture-01.md) |
 | Memory | 记忆 | 在上下文窗口之外保存信息的机制，分 episodic、semantic、procedural | [L01](./lectures/lecture-01.md) |
+| Memory offloading | 记忆卸载 | 把信息写入记忆或文件，以便从上下文中裁掉（如 MemGPT） | [L06](./lectures/lecture-06.md) |
 | Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
@@ -80,14 +85,20 @@ title: 术语表
 | Needle in a haystack | 大海捞针测试 | 在不同长度、不同深度的长上下文里埋一句事实，测模型能否取回 | [L04](./lectures/lecture-04.md) |
 | Nucleus sampling（top-p） | 核采样 | 在累计概率刚好超过 p 的最小 token 集合里采样 | [L02](./lectures/lecture-02.md) |
 | Observability | 可观测性 | 记录模型调用、工具调用、状态变化和错误，用于调试与监控（MLflow、LangSmith、Langfuse） | [L05](./lectures/lecture-05.md) |
+| Observation masking | 观察遮蔽 | 直接截断或隐藏旧的工具输出，而不是用 LLM 摘要来压缩上下文 | [L06](./lectures/lecture-06.md) |
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
+| Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
+| Parallelization（sectioning / voting） | 并行化（分段 / 投票） | 独立子任务并行处理，或同一输入多次处理后聚合 | [L06](./lectures/lecture-06.md) |
 | pass@k | — | k 次尝试里至少一次成功的概率，衡量能力上限 | [L04](./lectures/lecture-04.md) |
 | pass^k | — | k 次独立尝试全部成功的概率，衡量可靠性；与 “至少一次成功” 的 pass@k 相对 | [L04](./lectures/lecture-04.md) |
+| Persistent event log | 持久事件日志 | 只追加的事件记录，每次调用 LLM 时从中重建输入（如 OpenHands） | [L06](./lectures/lecture-06.md) |
 | Planning & Reasoning | 规划与推理 | agent 中更新自身内部状态的思考部分 | [L01](./lectures/lecture-01.md) |
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
 | Prefill | 预填充阶段 | 一次性并行处理整个 prompt 并写入 KV cache，偏算力受限 | [L02](./lectures/lecture-02.md) |
 | Procedural memory | 程序性记忆 | 存储技能的记忆，例如 Voyager 的代码技能库 | [L01](./lectures/lecture-01.md) |
+| Progressive disclosure | 渐进披露 | 工具和说明在需要时才放进上下文，如 skill 文件 | [L06](./lectures/lecture-06.md) |
+| Prompt chaining | 提示链 | 把任务拆成一串顺序的 LLM 调用，用延迟换准确率 | [L06](./lectures/lecture-06.md) |
 | Prompt injection | 提示注入 | 检索到的文本或外部内容中夹带指令，操纵 agent 的行为 | [L03](./lectures/lecture-03.md) |
 | RAG（Retrieval-Augmented Generation） | 检索增强生成 | 检索（Retrieve）→ 增强（Augment）→ 生成（Generate） | [L01](./lectures/lecture-01.md) |
 | RAPTOR | — | 自下而上 “嵌入 → 聚类 → 摘要” 构建树状索引，检索时跨层级取节点 | [L03](./lectures/lecture-03.md) |
@@ -102,9 +113,11 @@ title: 术语表
 | Reranking | 重排 | 对第一阶段检索得到的候选短名单用更强的模型（如 cross-encoder）重新排序 | [L03](./lectures/lecture-03.md) |
 | REST API | — | 面向人的 HTTP 接口：端点 + 文档，GET / POST / PUT / DELETE，没有给模型用的机器可读契约 | [L04](./lectures/lecture-04.md) |
 | Retriever–reader | 检索器–阅读器 | 检索器从大文档集合取出 top-K 段落，阅读器在这些段落上做阅读理解并给出答案 | [L03](./lectures/lecture-03.md) |
+| ReWOO | — | 先一次性写出带变量的完整计划，再执行工具、最后综合作答，不在每步回看观察 | [L06](./lectures/lecture-06.md) |
 | RLVR | 可验证奖励强化学习 | 用可程序化验证的奖励（单测、证明、精确匹配、系统状态）做强化学习 | [L02](./lectures/lecture-02.md) |
 | Robustness | 鲁棒性 | prompt、工具等出现小而真实的变化时，agent 的表现是否稳定 | [L01](./lectures/lecture-01.md) |
 | Roofline model | Roofline 模型 | 用算术强度区分带宽受限与算力受限的性能模型 | [L02](./lectures/lecture-02.md) |
+| Routing | 路由 | 先对输入分类，再交给合适的模型或 prompt 处理 | [L06](./lectures/lecture-06.md) |
 | RRF（Reciprocal Rank Fusion） | 倒数排名融合 | 按 1/(k + 名次) 融合多份排序列表，k = 60；不需要按语料调参 | [L03](./lectures/lecture-03.md) |
 | Search-R1 | — | 用强化学习（PPO / GRPO）训练 LLM 在推理中多轮调用搜索引擎的方法 | [L03](./lectures/lecture-03.md) |
 | Self-Consistency（SC） | 自洽性 | 采样多条 CoT 推理路径，选最一致的最终答案 | [L01](./lectures/lecture-01.md) |

@@ -4,7 +4,7 @@ title: 讲义笔记总览
 
 # 讲义笔记总览
 
-每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L05 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
+每一讲一页，文件名是 `lecture-NN.md`。**L01 是完整样板，L02–L06 已完成**；其余各讲目前是占位页，只有标题、官方链接和官方阅读材料，之后按 `templates/lecture.md` 的八个部分逐讲补全。
 
 ## 每页的固定结构
 
@@ -26,7 +26,7 @@ title: 讲义笔记总览
 | [L03](./lecture-03.md) | 2026-09-30 | RAG | 完成 |
 | [L04](./lecture-04.md) | 2026-10-05 | Tool Use & Function Calling | 完成 |
 | [L05](./lecture-05.md) | 2026-10-07 | Frameworks & Orchestration | 完成 |
-| [L06](./lecture-06.md) | 2026-10-12 | Agent Design Patterns & Scaffolds | 占位 |
+| [L06](./lecture-06.md) | 2026-10-12 | Agent Design Patterns & Scaffolds | 完成 |
 | [L07](./lecture-07.md) | 2026-10-14 | Agent Memory Architectures | 占位 |
 | [L08](./lecture-08.md) | 2026-10-19 | Multi-Agent Systems | 占位 |
 | [L09](./lecture-09.md) | 2026-10-21 | Optimization | 占位 |

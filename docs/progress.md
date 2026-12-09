@@ -15,7 +15,7 @@ title: 学习进度
 | [L03](./lectures/lecture-03.md) | RAG | 完成 | ☐ | ☐ | ☐ | — |
 | [L04](./lectures/lecture-04.md) | Tool Use & Function Calling | 完成 | ☐ | ☐ | ☐ | — |
 | [L05](./lectures/lecture-05.md) | Frameworks & Orchestration | 完成 | ☐ | ☐ | ☐ | ☐ |
-| [L06](./lectures/lecture-06.md) | Design Patterns & Scaffolds | 占位 | ☐ | — | ☐ | — |
+| [L06](./lectures/lecture-06.md) | Design Patterns & Scaffolds | 完成 | ☐ | — | ☐ | — |
 | [L07](./lectures/lecture-07.md) | Memory Architectures | 占位 | ☐ | — | ☐ | — |
 | [L08](./lectures/lecture-08.md) | Multi-Agent Systems | 占位 | ☐ | — | ☐ | — |
 | [L09](./lectures/lecture-09.md) | Optimization（选读） | 占位 | ☐ | — | ☐ | — |
