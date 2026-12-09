@@ -4,12 +4,13 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L04）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L05）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
 | Act | 行动 | ReAct 轨迹里的外部动作，通常是一次工具调用 | [L01](./lectures/lecture-01.md) |
 | Agent | 智能体 | 通过观察环境并采取行动来完成目标的系统；LLM 时代的 agent 以 LLM 为核心 | [L01](./lectures/lecture-01.md) |
+| Agent harness | agent 运行框架 | 包在 LLM 外面的工具、记忆、上下文管理与执行方式的整体设计，决定 agent 怎样观察和行动 | [L05](./lectures/lecture-05.md) |
 | Agent loop | agent 循环 | observe → think → act 的反复循环，直到完成任务 | [L01](./lectures/lecture-01.md) |
 | Agent–environment loop | 智能体–环境循环 | RL 视角下状态、动作、奖励之间的交互循环（Sutton & Barto） | [L01](./lectures/lecture-01.md) |
 | Agentic RAG | 智能体式 RAG | 把检索当作 agent 循环里的一个动作，由 agent 决定是否检索、发出什么查询、结果是否够好 | [L03](./lectures/lecture-03.md) |
@@ -27,6 +28,7 @@ title: 术语表
 | ColBERT | — | late interaction 检索模型：每个 token 一个向量，文档向量离线索引，打分时用 MaxSim | [L03](./lectures/lecture-03.md) |
 | Compaction | 压缩 | 上下文过长时重写或压缩，需要决定保留什么；丢得太多会丢失关键约束 | [L02](./lectures/lecture-02.md) |
 | Compound AI system | 复合 AI 系统 | LLM 加上检索器、工具、代码执行等其他部件组成的系统 | [L01](./lectures/lecture-01.md) |
+| Conditional edge | 条件边 | LangGraph 中由路由函数根据 state 决定下一个节点的边，用来实现分支 | [L05](./lectures/lecture-05.md) |
 | Consistency | 一致性 | 同一任务重复运行是否得到同样的结果，可靠性的第一个维度 | [L01](./lectures/lecture-01.md) |
 | Constrained decoding | 约束解码 | 在解码时强制输出符合某种结构（如用有限状态机），常用于结构化输出 | [L02](./lectures/lecture-02.md) |
 | Context engineering | 上下文工程 | 决定什么信息、按什么顺序、何时进入 agent 的上下文，包括检索与压缩 | [L02](./lectures/lecture-02.md) |
@@ -39,14 +41,19 @@ title: 术语表
 | Decode | 解码阶段 | 逐 token 生成，每步复用 KV cache，受显存带宽限制 | [L02](./lectures/lecture-02.md) |
 | Decoder-only Transformer | 仅解码器 Transformer | 嵌入加位置信息，经 N 个（因果自注意力 + 前馈）块，再接 LM head；现代 LLM 的主流结构 | [L02](./lectures/lecture-02.md) |
 | DPR（Dense Passage Retrieval） | 稠密段落检索 | 两个 BERT 分别编码问题和段落，用内积打分，以对比损失训练 | [L03](./lectures/lecture-03.md) |
+| DSPy module | DSPy 模块 | 把 signature 与程序逻辑组合成可调用的函数，如 Predict、ChainOfThought、ReAct | [L05](./lectures/lecture-05.md) |
+| DSPy optimizer | DSPy 优化器 | 给定数据和指标，自动改进程序的 prompt 或权重，如 GEPA | [L05](./lectures/lecture-05.md) |
 | DSPy signature | DSPy 签名 | 用带类型的输入输出字段声明一个 LM 调用，由框架翻译成 prompt | [L02](./lectures/lecture-02.md) |
+| Durable execution | 持久执行 | 把每一步的结果记录在服务端，进程崩溃后重放 workflow、已完成的步骤不重跑（Temporal） | [L05](./lectures/lecture-05.md) |
 | Environment | 环境 | agent 所处并与之交互的外部世界：桌面、浏览器、App、数据库等 | [L01](./lectures/lecture-01.md) |
 | Episodic memory | 情景记忆 | 存储经历的记忆；写入多为追加事件流 | [L01](./lectures/lecture-01.md) |
 | Evals | 评测 | agent 工程三层之一，指评测本身及其度量指标 | [L01](./lectures/lecture-01.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | Generative model | 生成式模型 | 学习数据分布、因此可以采样的模型；语言模型属于此类 | [L02](./lectures/lecture-02.md) |
+| GEPA | — | 反思式 prompt 进化优化器：用大模型阅读指标反馈、改写说明文字 | [L05](./lectures/lecture-05.md) |
 | Gorilla | — | 在 1,645 个 ML API 上用 GPT-4 self-instruct 数据微调的 LLaMA，配合检索与 RAT 降低 API 幻觉 | [L04](./lectures/lecture-04.md) |
 | GraphRAG | 图检索增强生成 | 用 LLM 从文档抽取实体与关系构建图，按社区生成摘要，回答面向全局的问题 | [L03](./lectures/lecture-03.md) |
+| HarnessTax | — | 同一个模型换不同 harness 时成功率与成本的差异 | [L05](./lectures/lecture-05.md) |
 | Hit@k / Failed@k | 命中率 / 失败率 | top k 中至少有一篇相关段落的问题比例 / 一篇都没有的问题比例，两者之和为 1 | [L03](./lectures/lecture-03.md) |
 | HNSW（Hierarchical Navigable Small World） | 分层可导航小世界图 | 多层邻近图索引：从稀疏的顶层开始贪心下降，约 log N 跳，召回高 | [L03](./lectures/lecture-03.md) |
 | Hybrid attention | 混合注意力 | 全局 softmax 注意力与线性注意力混合使用，兼顾效率与检索能力 | [L02](./lectures/lecture-02.md) |
@@ -54,6 +61,7 @@ title: 术语表
 | In-context learning | 上下文学习 | 在 prompt 中放示例，不更新权重就让模型学会新任务 | [L01](./lectures/lecture-01.md) |
 | JSON Schema | — | 描述 JSON 数据结构（类型、属性、必填项、枚举）的规范，function calling 与 MCP 用它描述工具输入 | [L04](./lectures/lecture-04.md) |
 | KV cache | KV 缓存 | 缓存历史 token 的 K 与 V，避免 decode 时重算；大小随上下文线性增长 | [L02](./lectures/lecture-02.md) |
+| LangGraph | — | 以共享 state、节点（读写 state 的函数）和边（控制流）构建工作流与 agent 的框架 | [L05](./lectures/lecture-05.md) |
 | Late chunking | 延迟切块 | 先用长上下文编码器编码整篇文档，再按每个块的 token 跨度平均池化，不需要 LLM 调用 | [L03](./lectures/lecture-03.md) |
 | Late interaction | 延迟交互 | 每个 token 保留一个向量，查询和文档分别编码，只在打分时交互（MaxSim） | [L03](./lectures/lecture-03.md) |
 | Linear attention | 线性注意力 | 去掉 softmax、改变结合顺序，用固定大小的状态递推，复杂度对长度是线性的 | [L02](./lectures/lecture-02.md) |
@@ -63,6 +71,7 @@ title: 术语表
 | MCP host / client / server | MCP 主机 / 客户端 / 服务器 | AI 应用作为 host，为每个 server 建一个 client 保持专用连接；server 暴露工具等能力 | [L04](./lectures/lecture-04.md) |
 | MCP（Model Context Protocol） | 模型上下文协议 | 连接 AI 应用与数据、工具的标准化协议 | [L01](./lectures/lecture-01.md) |
 | Memory | 记忆 | 在上下文窗口之外保存信息的机制，分 episodic、semantic、procedural | [L01](./lectures/lecture-01.md) |
+| Meta-Harness | — | 让 agent 读取过往 harness 的代码、轨迹与分数，自动提出并评估新 harness | [L05](./lectures/lecture-05.md) |
 | Midtraining | 中训练 | 把数据混合调得更偏向目标领域（数学、代码等）的训练阶段，位于预训练与后训练之间 | [L02](./lectures/lecture-02.md) |
 | MRR@k | 平均倒数排名 | 第一个相关结果排名的倒数，对所有问题取平均；不在 top k 中记 0 | [L03](./lectures/lecture-03.md) |
 | Multi-agent debate | 多智能体辩论 | 多个模型实例互相给出并修改答案，以提高推理正确性 | [L01](./lectures/lecture-01.md) |
@@ -70,6 +79,7 @@ title: 术语表
 | nDCG@k | 归一化折损累计增益 | 按排名位置对相关性打折扣的排序质量指标，再除以理想排序的 DCG | [L03](./lectures/lecture-03.md) |
 | Needle in a haystack | 大海捞针测试 | 在不同长度、不同深度的长上下文里埋一句事实，测模型能否取回 | [L04](./lectures/lecture-04.md) |
 | Nucleus sampling（top-p） | 核采样 | 在累计概率刚好超过 p 的最小 token 集合里采样 | [L02](./lectures/lecture-02.md) |
+| Observability | 可观测性 | 记录模型调用、工具调用、状态变化和错误，用于调试与监控（MLflow、LangSmith、Langfuse） | [L05](./lectures/lecture-05.md) |
 | Observation（Obs） | 观察 | 环境返回给 agent 的信息，比如工具的输出 | [L01](./lectures/lecture-01.md) |
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | pass@k | — | k 次尝试里至少一次成功的概率，衡量能力上限 | [L04](./lectures/lecture-04.md) |
@@ -106,6 +116,7 @@ title: 术语表
 | Task completion ≠ safety compliance | 任务完成不等于安全合规 | 做完任务不代表过程中没有违规行为 | [L01](./lectures/lecture-01.md) |
 | τ-bench | — | 工具–agent–用户三方交互评测：模拟用户 + 领域政策 + 数据库终态评分，用 pass^k | [L04](./lectures/lecture-04.md) |
 | Temperature | 温度 | 对 logits 做缩放的采样参数；T 小更确定，T 大更多样 | [L02](./lectures/lecture-02.md) |
+| Temporal activity / workflow | Temporal 活动 / 工作流 | activity 是可失败、可重试的功能单元；workflow 是把 activity 串起来的确定性编排 | [L05](./lectures/lecture-05.md) |
 | Test-time scaling | 推理时扩展 | 多花推理算力换质量：长 CoT、推理等级、重复采样、自洽性 | [L02](./lectures/lecture-02.md) |
 | Thought | 思考 | ReAct 轨迹里的内部推理步骤 | [L01](./lectures/lecture-01.md) |
 | ToolBench / ToolLLM | — | 基于 RapidAPI 真实 API 的工具使用数据集与框架，微调出 ToolLLaMA 并配 API 检索器 | [L04](./lectures/lecture-04.md) |

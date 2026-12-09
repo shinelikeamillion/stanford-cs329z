@@ -40,7 +40,7 @@ title: 课程大纲与日程
 | [L02](./lectures/lecture-02.md) | 9/28 一 | LLMs for Builders | 课件、视频 | 完成 |
 | [L03](./lectures/lecture-03.md) | 9/30 三 | Retrieval-Augmented Generation (RAG) | 课件、视频 | 完成 |
 | [L04](./lectures/lecture-04.md) | 10/5 一 | Tool Use & Function Calling | 课件、视频 | 完成 |
-| [L05](./lectures/lecture-05.md) | 10/7 三 | Frameworks & Orchestration | 课件、视频、代码 | 占位 |
+| [L05](./lectures/lecture-05.md) | 10/7 三 | Frameworks & Orchestration | 课件、视频、代码 | 完成 |
 | [L06](./lectures/lecture-06.md) | 10/12 一 | Agent Design Patterns & Scaffolds | 课件 | 占位 |
 | [L07](./lectures/lecture-07.md) | 10/14 三 | Agent Memory Architectures | 课件 | 占位 |
 | [L08](./lectures/lecture-08.md) | 10/19 一 | Multi-Agent Systems | 课件 | 占位 |
