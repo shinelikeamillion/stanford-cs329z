@@ -2,33 +2,265 @@
 title: "L15 LLM-as-Judge & Evaluation Infrastructure"
 lecture: 15
 date: "2026-11-11"
-status: placeholder
+status: complete
 theme: "Evaluation for Agentic Systems"
+speakers: "Diyi Yang、Michael Ryan、John Yang"
 slides: "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
+video: "https://youtu.be/J61-q-mk9y0"
 tags:
   - evaluation
   - llm-as-judge
+  - graders
+  - bias
+  - pass-at-k
 ---
 
 # L15 LLM-as-Judge & Evaluation Infrastructure
 
-::: warning 占位页
-这一讲的笔记还没写。下面只有官方日程里的主题与阅读材料；完成后会按仓库里的讲义模板（`templates/lecture.md`）补全。
-:::
+> 本页是个人学习笔记：用自己的话复述并整理，不复制课件图片。对应课件 PDF 共 88 页，页面上没有印页码；文中的 “p.N” 指 PDF 的页序。课件之外的补充会标（补充）；课件与原始来源对不上的地方会标 “⚠ 不一致”。
 
-## 本讲主题（官方日程）
+## 概览
 
-三种 grader；judge prompt 与已知偏差；pairwise vs pointwise；非确定性指标（pass@k vs pass^k）；harness 设计；Anthropic 的 8 步路线图。
+**一句话**：上一讲讲基准的整体设计，这一讲聚焦 “验证” 的细节：代码、人类、LM 评审三类评分器各有什么取舍；LM 评审是怎样一步步发展起来的（替代 NLP 指标 → 模拟人类偏好 → 评判 agent 的行动和环境）；LM 评审有哪些偏差（位置、长度、自我偏好）以及怎样校准到与人类一致（AutoMetrics）；最后讲怎样处理 agent 的非确定性——pass@k 和 pass^k 分别回答什么问题。
 
-## 官方阅读材料
+**本讲结构（p.2）**
 
-- [Grace et al. “Demystifying Evals for AI Agents.” Anthropic (2026).](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Zheng et al. “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.” NeurIPS (2023).](https://arxiv.org/abs/2306.05685)
-- [Ryan et al. “AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators.” ICLR (2026).](https://arxiv.org/abs/2512.17267)
-- [Zhu et al. “AutoLibra: Agent Metric Induction from Open-Ended Human Feedback.” ICLR (2026).（补充）](https://openreview.net/forum?id=4BjGVZ7Bxn)
+| 板块 | 内容 | 课件页 |
+| --- | --- | --- |
+| 动机 | 代码检查不够用；误判；非确定性 | p.3–11 |
+| 评分器类型 | 代码、人类、LM 评审；组合使用 | p.12–23 |
+| LM 评审的发展 | 阶段 1：NLP 指标；阶段 2：人类偏好；阶段 3：人类行动 | p.24–68 |
+| 偏差与校准 | 位置偏差；长度偏差；AutoMetrics | p.69–82 |
+| 处理非确定性 | pass@k；pass^k；怎么选 | p.83–88 |
 
-## 状态
+**读完你应该能回答**：
 
-- 笔记：未开始
-- 见 [学习进度](../progress.md)
-- 约定与模板见仓库根目录的 `CONTRIBUTING.md` 与 `templates/lecture.md`
+1. 为什么单靠代码检查不够？评分器误判有哪两种？
+2. 代码、人类、LM 评审三类评分器在成本、速度、可靠性、灵活性、规模、细腻度上各有什么特点？
+3. LM 评审经历了哪三个阶段？每个阶段各有哪些代表工作？
+4. Agent-as-a-Judge 比 LLM-as-a-Judge 好在哪里？
+5. LM 评审有哪些已知偏差？分别怎样处理？
+6. pass@k 和 pass^k 的定义和适用场景是什么？为什么只报平均值不够？
+
+## 核心概念
+
+| 概念 | 一句话解释 | 课件页 |
+| --- | --- | --- |
+| 代码评分器 | 写成可运行脚本的确定性检查：字符串 / 正则匹配、单元测试（F2P、P2P）、环境状态、静态分析、工具调用检查 | p.14–16 |
+| F2P / P2P 测试 | fail-to-pass：修复前失败、修复后应通过；pass-to-pass：修复前后都应通过，用来防回归 | p.8、p.14–15 |
+| 人类评分器 | 专家评审、众包投票、成对偏好、真实使用后打分 | p.17–19 |
+| LM 评审（LM-as-a-Judge） | 用 LM 代替人类评分：对照参考答案、按细则打分、成对比较、判断断言真假 | p.20–22 |
+| 逐点 vs 成对 | “这个有多好？”（打分）vs “哪个更好？”（比较） | p.52 |
+| Agent-as-a-Judge | 让评审本身是一个 agent，能探索工作区、读文件、查轨迹来核实需求 | p.64–66 |
+| 位置偏差 | 成对比较时，评审的判断受答案先后顺序影响 | p.71–74 |
+| 长度偏差 | 评审偏爱更长的答案；可以用回归 “控制长度” 来去偏 | p.75–78 |
+| AutoMetrics | 用不到 100 个人类标签，从现有指标和自动生成的评审标准中选择并加权，拟合出与人类一致的评审 | p.79–81 |
+| pass@k | k 次独立尝试中至少一次成功的概率（HumanEval） | p.85 |
+| pass^k | 从 n 次试验中任选 k 次，k 次全部成功的组合所占比例（τ-bench） | p.86 |
+
+## 详细笔记
+
+### 1. 动机（p.1–11）
+
+- p.1 封面：LLM-as-Judge & Evaluation Infrastructure，主讲 Diyi Yang、Michael Ryan、John Yang。
+- p.2 路线图：动机（7 分钟）、评分器类型（13）、LM 评审（35）、偏差与校准（20）、处理非确定性（5）。
+- p.4–5 回顾上一讲任务定义的三部分（问题陈述、环境、验证），本讲聚焦验证。
+- **p.6 一种常见做法是把预期行为写成确定性检查**：找事实（BrowseComp：答案 == 标准答案）、修 bug（SWE-bench：pytest 全部通过）、下订单（τ-bench：订单在数据库里吗？）——都可以用代码检查。但只用代码就够了吗？
+- **p.7 很多 agent 任务没有确定、唯一的解**：从 “确定、可用代码检查” 到 “抽象、需要判断” 是一条谱：找事实、修 bug → 写出更好的代码（可读性）→ 写论文、做一部好电视剧。单元测试可能覆盖不到：参考答案之外的其他正确答案；正确性之外的质量；结果之外的过程；通过 / 失败之外的部分得分。
+- **p.8 评分器失准会人为压低或抬高分数**：
+  - 假阴性：在 τ²-bench 上，Claude Opus 4.5 找到了一个评分器没考虑到的更好解法（Anthropic 博客）；
+  - 假阳性：在 SWE-bench 上，有些补丁通过了 F2P 测试，却会让没登记在内的 P2P 测试失败（Wang 2025）。
+- **p.9–10 agent 是非确定性的**：同一个任务跑 5 次得到 ❌✅❌❌✅，怎么报告？
+  - 平均（40%）：表达每次尝试的期望成功率；但掩盖了 “每次都是抛硬币” 还是 “有的任务总是成功、有的总是失败”；
+  - 至少一次（是）：说明 agent 有没有能力解这个任务；但掩盖了运气和重试成本，k 可以无限加大；
+  - 每次都成功（否）：说明能否依赖这个 agent；但掩盖了差一点成功的情况和可能的基础设施故障，k 越大越趋近 0。
+- p.11 本讲各部分回答的问题：有哪些评分器、各在何时用？什么时候需要 LM 评审、怎么搭？怎样确保评判可信？多次运行的方差怎样处理？
+
+### 2. 评分器类型（p.12–23）
+
+- **p.13 三类评分器对比**：
+
+| | 成本 | 速度 | 可靠 | 灵活性 | 规模 | 细腻度 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 代码 | 便宜 | 快 | 是 | 低 | 高 | 低 |
+| 人类 | 昂贵 | 慢 | 部分 | 高 | 低 | 高 |
+| LM 评审 | 中等 | 快 | 部分 | 高 | 高 | 高 |
+
+  每种评分器都可以看两样东西：最终环境状态，或者轨迹。
+
+- **代码评分器**（p.14–16）：
+  - 常见检查：字符串 / 正则匹配、单元测试（F2P、P2P）、环境状态检查、静态分析、工具调用检查（某个工具有没有被调用）。
+  - p.15 不同基准检查的东西不同：检查代码库——SWE-bench 跑仓库自己的 F2P 和 P2P 测试，Terminal-Bench 在容器里跑任务专属的测试；检查环境——τ-bench 对比最终数据库状态和预期状态，OSWorld 用每个任务的脚本检查文件、配置、应用状态。
+  - p.16 代码评分的三个局限（它只能测到它测的东西）：**规定性**（测试检查了某个函数或类，解法就必须有这个函数或类）；**静态**（测试写好就 “定死”，不会随时间演变）；**简化**（测试没覆盖的东西都会被默认算作通过）。
+- **人类评分器**（p.17–19）：
+  - 常见形式：专家评审（领域专家）、众包投票（大量非专家）、成对偏好（A vs B）、真实使用（真实用户用完再打分）。
+  - p.18 例子：Chatbot Arena（匿名众包，在两个匿名模型的回复间投票，汇总成 Elo）；GDPval（44 个职业的从业专家，盲比模型与人类专家的交付物，按对专家的胜率打分）；Co-Gym（真实用户带着自己的任务，在共享工作区与 agent 协作后打分，评结果和协作过程）。
+  - p.19：人类投票是金标准（最贴近现实），但收集耗时。昂贵（每个新模型都要新一轮评审，每次评测要几天到几周）；会有分歧（两个评审可能给出不同结论，要报告标注者一致性）；难以重跑（评审人群和情境会变，结果不能精确复现，会话无法重放）。
+- **LM 评审**（p.20–22）：
+  - 常见检查：基于参考（是否与标准答案一致）、按细则打分（1–10 分）、成对比较（哪个更好）、断言（关于输出的某个陈述是否为真）。
+  - p.21 不同基准要求评审做多少判断：BrowseComp / HLE 让评审看回答和标准答案，判断最终答案是否等价；MT-bench 让评审看多轮对话，打 1–10 分或从两个中选一个；AlpacaEval 让评审比较模型回复和参考回复，算长度控制后的胜率。
+  - p.22：LM 评审 “像代码一样可扩展，像人一样会判断”，但也继承了两者的问题——非确定（同一输入可能得到不同判决，可以多评审或多采样）；有偏差（偏好某些位置、更长的答案、自己的风格）；需要校准（它只和它与人类的一致程度一样好）。
+- **p.23 小结**：评测常常组合使用多种评分器——能用代码的地方用确定性单元测试，必要时用 LM，谨慎地用人。汇总方式：全部通过（测试通过且 LM 细则认为代码整洁）；加权（分数加总超过阈值）；校准（人工抽查 LM 的判断，保持一致性）。
+
+### 3. LM 评审的发展（p.24–68）
+
+- **p.25 三个阶段**：①NLP 指标——LM 能否取代对话生成、文本摘要等传统任务的指标？②人类偏好——LM 能否以符合人类倾向的方式判断哪个输出更好？③人类行动——LM 能否像人一样与数字或真实世界交互，并据此做出有意义的判断？
+
+#### 3.1 阶段 1：NLP 指标（p.26–35）
+
+- **G-Eval**（Liu et al. EMNLP 2023，p.27–29）：动机是 LLM 能否比 n-gram 重叠更好地评估开放文本。方法：给 GPT-4 评估标准（如 “连贯性”），先让它写出自己将怎样评判，再给 1–5 分；最终分数是 1–5 各分值按概率加权的平均。结果：在摘要任务上与人类的 Spearman 相关为 0.514，大幅超过以往指标；早期警示：它可能偏爱 LLM 写的文本。
+- **GPTScore**（Fu et al. NAACL 2024，p.30–32）：动机是生成式 LM 能否只凭对某个方面的自然语言描述，就给文本的这个方面打分。方法：用描述该方面的指令提示 LM，再看 LM 认为候选文本作为续写有多大概率。结果：在 4 个任务、22 个方面、37 个数据集上测试了 19 个 LM（8000 万到 1750 亿参数），在指令里描述任务和方面能让分数更可靠。
+- **LLM 能否替代人类评估**（Chiang & Lee ACL 2023，p.33–35）：动机是人类评估难以复现且不稳定，LLM 能否填写人类评审拿到的同一份问卷？方法：在故事生成和对抗攻击两个任务上，给 LLM 和专家评审（英语教师）完全相同的说明、样本和问题。结果：LLM 给文本排序的方式与专家一致，对指令措辞和采样也稳定；但对不自然的文本比专家更宽容。
+
+#### 3.2 阶段 2：人类偏好（p.36–53）
+
+- p.37：阶段 1 问 LM 能否取代文本指标；阶段 2 问 LM 能否判断人们更喜欢哪个输出。三个问题：能否从人类偏好中学出评审？提示过的 LM 能否替代人类评审？怎样让评审更好、更可信？同一个偏好评审既能给模型打分（评测），也能给模型奖励（训练）。
+- p.38 简述背景：用神经方法模仿人类判断由来已久（Christiano et al. *Deep RL from human preferences*，NeurIPS 2017）。
+- **从人类反馈学摘要**（Stiennon et al. NeurIPS 2020，p.39–41）：ROUGE 和参考摘要只是质量的粗略代理。方法：收集人类对摘要的两两比较，训练奖励模型预测人类偏好，再用它作为奖励，用 RL 微调摘要模型。结果：生成的摘要胜过人工参考摘要和更大的监督模型；奖励模型比 ROUGE 更能预测人类偏好，并能迁移到新闻领域。
+- **InstructGPT**（Ouyang et al. NeurIPS 2022，p.42–44）：把同样的三步法推广到摘要之外。结果：标注者更喜欢 13 亿参数的 InstructGPT 的输出，而不是大 100 倍的 1750 亿参数 GPT-3；它也更真实、毒性更低，退化很小。
+- **MT-Bench 与 Chatbot Arena**（Zheng et al. NeurIPS 2023，p.45–48）：
+  - 动机：LM 能否在评判聊天机器人时替代人类偏好？
+  - 方法：收集人类偏好（80 道多轮 MT-Bench 题目 + Chatbot Arena 投票），测试三种评审形式（成对比较、单答打分、有参考的打分）。
+  - 结果：GPT-4 与人类的一致率超过 80%，和人类彼此之间的一致率相当；但存在位置偏差、冗长偏差、自我增强偏差。p.47 的表显示交换答案顺序后，不同评审模型的一致率和 “偏向第一个” 的比例差别很大。
+- **Prometheus**（Kim et al. ICLR 2024，p.49–51）：动机是能否训练一个开源模型按细则评审，而不依赖 GPT-4。方法：在 Feedback Collection（1K 条细则、20K 条指令、100K 条 GPT-4 反馈）上微调 Llama-2-Chat-13B，输入包含细则和参考答案。结果：在 45 条自定义细则上与人类的 Pearson 相关为 0.897，与 GPT-4（0.882）相当，远高于 GPT-3.5（0.392）。
+- **p.52 细则的两种问法**：逐点（“这个有多好？” 给每个答案打分）和成对（“哪个更好？”）。例子：给 10 岁孩子解释天空为什么是蓝色——A 讲短波长的瑞利散射强度约与波长四次方成反比，B 说阳光混合了所有颜色、空气把蓝光散射得最多所以从天空各处都能看到蓝色。（补充）按 “面向 10 岁孩子” 的要求，B 更合适，这正是细则要写清 “受众” 的原因。
+- p.53 阶段 2 小结：从偏好中学评审（摘要、InstructGPT）；提示 LM 替代人类（MT-bench、Chatbot Arena）；让评审更好更可信（Prometheus）。
+
+#### 3.3 阶段 3：人类行动（p.54–68）
+
+- p.55：阶段 2 主要是单轮或对话；阶段 3 问 LM 能否评判 agent 的行动及其效果，而不只是它说的话。三个问题：LM 能否判断一条轨迹是否成功？评审能否像 agent 一样自己检查环境？与人类专家相比有多可靠？
+- **WebVoyager**（He et al. ACL 2024，p.56–59）：真实网站没有答案或数据库可以检查。方法：保存 agent 浏览时的截图，让 GPT-4V 评判轨迹和最终答案，人类也评同样的任务来检查评审。结果：WebVoyager 在真实网站上成功率 59.1%（纯文本版本 40.1%）；GPT-4V 评审的总体分数与人类标签很接近（57.1%），但个别网站可能相差 10 分以上；GPT-4V 评审与人类一致率 85.3%（κ = 0.70），让真实网站上的评测可以扩展。
+- **数字 agent 的自主评估**（Pan et al. COLM 2024，p.60–63）：Web 和设备 agent 通常只靠手写的基准检查来评分。方法：视觉语言评估器阅读指令和 agent 轨迹的截图，输出成功或失败。结果：与 oracle 指标的一致率 74.4%–92.9%；作为奖励使用时，把一个 WebArena agent 相对提升 29%，把一个 iOS agent 提升约 75%。
+- **Agent-as-a-Judge**（Zhuge et al. ICML 2025，p.64–66）：agent 产出的是工作区，而不只是答案，那么评审能不能也是 agent？方法：构建 DevAI（55 个 AI 开发任务，365 条层级化需求），评审 agent 探索工作区（定位、阅读、搜索、检查轨迹）来逐条核实需求。结果：与人类专家的一致率约 90%，而 LLM-as-a-Judge 约 70%；时间和成本比三位专家组成的评审团少约 97%。
+- **p.67–68 阶段 3 小结**：读截图的 VLM 与人类一致率约 85%，与 oracle 检查一致率 74–93%；让评审探索工作区，把与专家的一致率从约 70% 提到约 90%；这些评审已经好到可以用来训练（Pan：WebArena 上 +29%），但在某些切片上会差 10 分以上（WebVoyager 的分网站差距）。
+
+### 4. 偏差与校准（p.69–82）
+
+- p.70：LM 评审可能有任意的偏差——会受答案顺序影响；会受答案长度影响；怎样为自己的任务构建与人类判断一致的评审？
+- **LLMs Are Not Fair Evaluators**（Wang et al. ACL 2024，p.71–74）：
+  - 动机：评审比较两个答案时，谁先展示有没有关系？
+  - 课件的图：p.72 定义 “冲突率”——交换两个答案的位置后判决不一致的比例，表中 GPT-4 和 ChatGPT 作为评审时都有明显的冲突；p.73 是论文提出的三种校准：多证据校准（先写评估证据再打分，并多次采样）、平衡位置校准（两种顺序各评一次再平均）、人在回路校准（用熵挑出最不确定的样本交给人）；p.74 是校准后与人类一致率提升的结果表。
+  - ⚠ 不一致：p.72–74 的文字说明是从前面 Agent-as-a-Judge 那几页原样复制过来的（“DevAI：55 个 AI 开发任务……”“与人类专家约 90% 一致……”），与图中 Wang et al. 的内容不符。这里按图和论文标题复述（论文 [arXiv:2305.17926](https://arxiv.org/abs/2305.17926)）。
+- **长度控制的 AlpacaEval**（Dubois et al. COLM 2024，p.75–78）：LLM 评审偏爱更长的答案，模型也学会了利用这一点。方法：拟合一个回归，用模型、指令和长度差来预测评审的偏好，然后问 “如果长度相同，它会偏好哪个”。结果：更难用冗长来刷分；与 Chatbot Arena 的 Spearman 相关从 0.94 提到 0.98。p.77 的表显示，提示模型 “简洁” 或 “冗长” 时，原始胜率波动很大，长度控制后的胜率稳定得多。
+- **AutoMetrics**（Ryan et al. ICLR 2026，p.79–81）：真实用户反馈是金标准，但新任务往往很少。能否用少量人类标签得到一个与人类判断一致的评审？方法：从 48 个现有指标（MetricBank）和自动生成的 LLM 评审标准中取候选，再对人类标签拟合回归，选择并加权。结果：用不到 100 个标签，与人类评分的 Kendall 相关比 LLM-as-a-Judge 高 33.4%；也可以作为代理奖励，效果与可验证奖励相当。
+- **p.82 小结**：位置、长度、自我偏好这类误差总是偏向同一个方向，所以增加样本也抵消不掉；应对方法有 Wang et al. 2023（位置）、长度控制 AlpacaEval（长度）；要构建符合你任务的评审，可以用 AutoMetrics 这样的方法，用一小批人类标签来构建并检查评审。
+
+### 5. 处理非确定性（p.83–88）
+
+- p.84 再次回到 ❌✅❌❌✅ 的例子。
+- **pass@k**（p.85）：由 HumanEval 提出，定义为 “k 次独立尝试中至少一次成功的概率”。⚠ 不一致：课件写 “Chen et al 2023”，HumanEval 论文是 2021 年（[arXiv:2107.03374](https://arxiv.org/abs/2107.03374)）。
+- **pass^k**（p.86）：由 τ-bench 提出，定义为 “从 n 次试验中任取 k 次，所有组合中 k 次全部成功的组合所占比例”。⚠ 不一致：课件这页把公式名写成了 “pass@k = …”，按上下文应为 pass^k，属于笔误。
+- **p.87 为什么不能只报平均**：两个 agent 平均都是 50%，行为可以完全不同：
+
+| agent | 平均 | pass@2 | pass^2 |
+| --- | --- | --- | --- |
+| A | 50% | 83% | 17% |
+| B | 50% | 50% | 50% |
+
+  A：重试很有用，但不能指望任何单次运行；B：重试没用，但它能解的每次都能解。
+  （补充）A 的数字对应 “每个任务跑 4 次、成功 2 次” 的情形：pass@2 = 1 − C(2,2)/C(4,2) = 5/6 ≈ 83%，pass^2 = C(2,2)/C(4,2) = 1/6 ≈ 17%；B 对应 “一半任务总成功、一半总失败”。
+
+- **p.88 用哪个取决于 agent 怎样被使用**：
+  - pass@k：可以重试、有检查能挑出赢家——带测试的编程（采样 k 个补丁，留下通过的）；研究或搜索（找到一个正确的就够）。
+  - pass^k：每次尝试都会触达用户或改变世界——客服（每个顾客只有一次机会）；一般来说，agent 会采取真实行动（购买、发邮件）时。
+  - 无论哪种，都要报告 k 和试验次数 n；没有 k，这个数字就没有意义。
+
+## 关键图示
+
+以下图示是根据课件内容**自行重画**的 Mermaid 示意，不是课件原图。
+
+### 图 1　评分器的选择与组合（p.13、p.23）
+
+```mermaid
+flowchart TB
+    T["要验证的任务"] --> Q1{"有确定、可用代码检查的标准？"}
+    Q1 -->|是| CODE["代码评分器<br/>单元测试、状态检查"]
+    Q1 -->|否| Q2{"需要大规模、快速？"}
+    Q2 -->|是| LMJ["LM 评审<br/>细则、成对、断言"]
+    Q2 -->|否| HUM["人类评分器<br/>专家、众包、真实使用"]
+    CODE --> AGG["组合：全部通过 / 加权 / 人工抽查校准"]
+    LMJ --> AGG
+    HUM -. "校准 LM 评审" .-> LMJ
+```
+
+### 图 2　LM 评审的三个阶段（p.25–68）
+
+```mermaid
+flowchart LR
+    P1["阶段 1：NLP 指标<br/>G-Eval、GPTScore、Chiang & Lee"] --> P2["阶段 2：人类偏好<br/>RLHF 摘要、InstructGPT、MT-Bench、Prometheus"]
+    P2 --> P3["阶段 3：人类行动<br/>WebVoyager、Pan et al.、Agent-as-a-Judge"]
+```
+
+### 图 3　pass@k 与 pass^k 的选择（p.85–88）
+
+```mermaid
+flowchart TB
+    U["agent 怎样被使用？"] --> R{"可以重试，并有检查挑出正确的？"}
+    R -->|是| PK["报告 pass@k<br/>编程 + 测试、搜索"]
+    R -->|否| PH["报告 pass^k<br/>客服、购买、发邮件"]
+    PK --> N["同时报告 k 和试验次数 n"]
+    PH --> N
+```
+
+## 重点 / 易错点
+
+1. **代码检查只能测到它测的东西**：规定性、静态、简化（p.16）。
+2. **评分器会误判**：假阴性（更好的解没被认可）和假阳性（通过 F2P 但破坏了没登记的 P2P）都会扭曲分数（p.8）。
+3. **能用代码就用代码，必要时用 LM，谨慎地用人**；也可以组合（p.23）。
+4. **LM 评审的三大问题**：非确定、有偏差、需要校准（p.22）。
+5. **系统性偏差不会因为样本多而抵消**：位置、长度、自我偏好总是偏向同一方向（p.82）。
+6. **长度控制能显著减少冗长刷分**，与 Chatbot Arena 的相关从 0.94 提到 0.98（p.77）。
+7. **评判 agent 时，让评审自己探索工作区更准**：一致率约 70% → 约 90%（p.66）。
+8. **只报平均值会掩盖行为差异**：同为 50% 的两个 agent，pass@2 和 pass^2 可以差很多（p.87）。
+9. **pass@k 适合能重试并能挑出正确结果的场景，pass^k 适合每次都会产生真实后果的场景**（p.88）。
+10. **报告时一定写明 k 和 n**（p.88）。
+
+## 讨论与思考题
+
+1. 你的项目评测用的是哪种评分器？它最可能出现假阳性还是假阴性？
+2. 给你的项目写一条 LM 评审细则。怎样检查它与人类判断的一致性？需要多少人类标签？
+3. 位置偏差可以通过交换顺序评两次来缓解。长度偏差和自我偏好呢？
+4. Agent-as-a-Judge 让评审探索工作区。这会带来哪些新风险（比如评审改动了工作区、评审本身被 prompt 注入）？
+5. 如果你的 agent 会给用户发邮件，你会报告 pass@k 还是 pass^k？k 取多少合适？
+6. 用 p.87 的 A、B 两个 agent 举例：在什么产品场景下你会选 A，什么场景选 B？
+
+## 延伸阅读与资源
+
+**官方指定阅读**
+
+- Grace et al. *Demystifying Evals for AI Agents*. Anthropic (2026). [文章](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- Zheng et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*. NeurIPS (2023). [arXiv:2306.05685](https://arxiv.org/abs/2306.05685)
+- Ryan et al. *AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators*. ICLR (2026). [arXiv:2512.17267](https://arxiv.org/abs/2512.17267)
+- （补充）Zhu et al. *AutoLibra: Agent Metric Induction from Open-Ended Human Feedback*. ICLR (2026). [OpenReview](https://openreview.net/forum?id=4BjGVZ7Bxn)
+
+**课件中出现的其他来源**
+
+- Liu et al. *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment*. EMNLP 2023（p.27–29）
+- Fu et al. *GPTScore: Evaluate as You Desire*. NAACL 2024（p.30–32）
+- Chiang & Lee. *Can Large Language Models Be an Alternative to Human Evaluations?* ACL 2023（p.33–35）
+- Stiennon et al. *Learning to summarize from human feedback*. NeurIPS 2020（p.39–41）
+- Ouyang et al. *Training language models to follow instructions with human feedback*. NeurIPS 2022（p.42–44）
+- Kim et al. *Prometheus: Inducing Fine-grained Evaluation Capability in Language Models*. ICLR 2024（p.49–51）
+- He et al. *WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models*. ACL 2024（p.56–59）
+- Pan et al. *Autonomous Evaluation and Refinement of Digital Agents*. COLM 2024（p.60–63）
+- Zhuge et al. *Agent-as-a-Judge: Evaluate Agents with Agents*. ICML 2025（p.64–66）
+- Wang et al. *Large Language Models are not Fair Evaluators*. ACL 2024（p.71–74）. [arXiv:2305.17926](https://arxiv.org/abs/2305.17926)
+- Dubois et al. *Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators*. COLM 2024（p.75–78）
+- Chen et al. *Evaluating Large Language Models Trained on Code*（HumanEval，pass@k，p.85）. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
+
+**课程资源**
+
+- [官方日程](https://cs329z.stanford.edu/#schedule) · [课件 PDF](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) · [视频](https://youtu.be/J61-q-mk9y0)
+
+## 与项目的联系
+
+- **对应作业**：HW2 任务 11 月 23 日截止（见 [L12](./lecture-12.md) 的通知）。
+- **对应课程项目**：期末报告中，如果用了 LM 评审，要说明细则、评审模型、与人类标签的一致率；报告成功率时写明 k 和 n，并根据使用场景选择 pass@k 或 pass^k。
+- **工程检查清单**：
+  - 先用代码检查能检查的部分；LM 评审只用在需要判断的地方。
+  - LM 评审的细则写清楚受众和标准；成对比较时交换顺序各评一次。
+  - 控制长度偏差，避免用同一家族的模型既当选手又当评审。
+  - 准备一小批人类标签，定期检查评审与人类的一致率。
+  - 评判 agent 时，让评审能看到轨迹和最终环境状态。
+  - 每个任务跑多次，同时报告平均、pass@k / pass^k、k 和 n。
+- **与相邻讲次的接口**：[L10](./lecture-10.md) 的验证器设计；[L11](./lecture-11.md) 的奖励来源；[L13](./lecture-13.md) 的基准设计与可信分数；SWE-bench 嘉宾讲（[L16](./lecture-16.md)）；安全（[L17](./lecture-17.md)）；编程 agent（[L18](./lecture-18.md)）。

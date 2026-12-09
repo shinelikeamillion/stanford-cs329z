@@ -24,7 +24,7 @@ title: 学习进度
 | [L12](./lectures/lecture-12.md) | Data Selection & Quality（选读） | 完成 | ☐ | — | ☐ | — |
 | [L13](./lectures/lecture-13.md) | Evaluation Fundamentals | 完成 | ☐ | — | ☐ | — |
 | [L14](./lectures/lecture-14.md) | 炉边谈话：Andrew Ng | 占位 | — | — | — | — |
-| [L15](./lectures/lecture-15.md) | LLM-as-Judge | 占位 | ☐ | — | ☐ | — |
+| [L15](./lectures/lecture-15.md) | LLM-as-Judge | 完成 | ☐ | — | ☐ | — |
 | [L16](./lectures/lecture-16.md) | 嘉宾：SWE-bench | 占位 | — | — | ☐ | — |
 | [L17](./lectures/lecture-17.md) | Agent Safety & Guardrails | 占位 | — | — | ☐ | — |
 | [L18](./lectures/lecture-18.md) | Coding & Software Agents | 占位 | — | — | ☐ | — |

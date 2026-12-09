@@ -4,13 +4,14 @@ title: 术语表
 
 # 术语表
 
-中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L13）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
+中英对照，按字母顺序。每条标出首次出现的讲次（目前覆盖 L01–L15）；定义是我自己的理解，需要精确表述时请回课件或论文。随着讲义补全继续增补。
 
 | 术语 | 中文 | 解释 | 讲次 |
 | --- | --- | --- | --- |
 | A2A (Agent2Agent) | agent 间协议 | Google 提出的 agent 之间通信的协议，地位类似 MCP；规范 agent 发现、消息、任务进度和产物共享 | [L08](./lectures/lecture-08.md) |
 | Act | 行动 | ReAct 轨迹里的外部动作，通常是一次工具调用 | [L01](./lectures/lecture-01.md) |
 | Agent | 智能体 | 通过观察环境并采取行动来完成目标的系统；LLM 时代的 agent 以 LLM 为核心 | [L01](./lectures/lecture-01.md) |
+| Agent-as-a-Judge | agent 评审 | 让评审本身是 agent，能探索工作区、阅读文件、检查轨迹来逐条核实需求 | [L15](./lectures/lecture-15.md) |
 | Agent-as-tool | agent 当工具 | 调用方保留控制权，只把有边界的子请求交给专门 agent，拿回结果后继续 | [L08](./lectures/lecture-08.md) |
 | Agent Card | agent 名片 | A2A 中描述远程 agent 能力、技能、输入输出和认证方式的文档 | [L08](./lectures/lecture-08.md) |
 | Agent harness | agent 运行框架 | 包在 LLM 外面的工具、记忆、上下文管理与执行方式的整体设计，决定 agent 怎样观察和行动 | [L05](./lectures/lecture-05.md) |
@@ -71,6 +72,7 @@ title: 术语表
 | Evaluation harness | 评测框架 | 端到端运行评测的基础设施：准备环境、运行 agent、调用验证器、记录结果 | [L10](./lectures/lecture-10.md) |
 | Evaluation protocol | 评测协议 | 与具体基准无关的 agent 运行参数：尝试次数、终止条件、模型配置、harness、工具、汇总方式 | [L13](./lectures/lecture-13.md) |
 | Evaluator-optimizer | 评估者–优化者 | 一个 LLM 生成、另一个评估并反馈的循环；要求反馈清晰且评估者有能力给出 | [L06](./lectures/lecture-06.md) |
+| F2P / P2P tests | F2P / P2P 测试 | fail-to-pass：修复前失败、修复后应通过；pass-to-pass：修复前后都应通过，用于防回归 | [L15](./lectures/lecture-15.md) |
 | Function calling | 函数调用 | 每个工具一份 JSON Schema，模型输出工具名 + 参数，由 harness 校验并执行 | [L04](./lectures/lecture-04.md) |
 | GAE | 广义优势估计 | PPO 中结合价值模型估计每个 token 的优势 | [L09](./lectures/lecture-09.md) |
 | Generative Agents | 生成式智能体 | 用记忆流、按近因 / 重要性 / 相关性检索、反思与规划模拟可信人类行为的 agent 架构 | [L07](./lectures/lecture-07.md) |
@@ -97,6 +99,7 @@ title: 术语表
 | LangGraph | — | 以共享 state、节点（读写 state 的函数）和边（控制流）构建工作流与 agent 的框架 | [L05](./lectures/lecture-05.md) |
 | Late chunking | 延迟切块 | 先用长上下文编码器编码整篇文档，再按每个块的 token 跨度平均池化，不需要 LLM 调用 | [L03](./lectures/lecture-03.md) |
 | Late interaction | 延迟交互 | 每个 token 保留一个向量，查询和文档分别编码，只在打分时交互（MaxSim） | [L03](./lectures/lecture-03.md) |
+| Length bias | 长度偏差 | LM 评审偏爱更长的答案；可用回归控制长度差来去偏 | [L15](./lectures/lecture-15.md) |
 | Linear attention | 线性注意力 | 去掉 softmax、改变结合顺序，用固定大小的状态递推，复杂度对长度是线性的 | [L02](./lectures/lecture-02.md) |
 | LLMCompiler | — | 先由规划器生成任务 DAG，再并行执行工具调用，必要时动态重规划 | [L06](./lectures/lecture-06.md) |
 | LLM Core | LLM 核心 | agent 骨架中负责生成思考与动作的语言模型 | [L01](./lectures/lecture-01.md) |
@@ -136,6 +139,7 @@ title: 术语表
 | Orchestrator | 编排器 | 负责规划与调度其他 agent 的角色，如 Magentic-One 中的 orchestrator | [L01](./lectures/lecture-01.md) |
 | Orchestrator-workers | 编排者–工作者 | 一个 LLM 动态拆分任务并派给 worker LLM，子任务事先无法预知 | [L06](./lectures/lecture-06.md) |
 | Over-personalization | 过度个性化 | 模型过于急切地使用记忆中的偏好，在不相关的场合硬套 | [L07](./lectures/lecture-07.md) |
+| Pairwise vs pointwise | 成对 vs 逐点 | 评审问 “哪个更好” 还是 “这个有多好（打分）” | [L15](./lectures/lecture-15.md) |
 | Parallelization（sectioning / voting） | 并行化（分段 / 投票） | 独立子任务并行处理，或同一输入多次处理后聚合 | [L06](./lectures/lecture-06.md) |
 | Parametric memory | 参数记忆 | 写在模型权重里的知识与技能，靠预训练或微调更新；与放进上下文的记忆相对 | [L07](./lectures/lecture-07.md) |
 | Pareto frontier | 帕累托前沿 | 不被任何其他候选在所有任务上同时超过的候选集合；GEPA 用它保留多样候选 | [L09](./lectures/lecture-09.md) |
@@ -144,6 +148,7 @@ title: 术语表
 | Persistent event log | 持久事件日志 | 只追加的事件记录，每次调用 LLM 时从中重建输入（如 OpenHands） | [L06](./lectures/lecture-06.md) |
 | PersonaMem | — | 用户偏好随时间演化的多会话个性化记忆基准（多选题） | [L07](./lectures/lecture-07.md) |
 | Planning & Reasoning | 规划与推理 | agent 中更新自身内部状态的思考部分 | [L01](./lectures/lecture-01.md) |
+| Position bias | 位置偏差 | 成对比较时评审的判断受答案先后顺序影响 | [L15](./lectures/lecture-15.md) |
 | Posttraining | 后训练 | 预训练之后的阶段：指令微调、人类偏好学习、RLVR 等 | [L02](./lectures/lecture-02.md) |
 | PPO | 近端策略优化 | 需要策略、参考、奖励、价值四个模型的 RL 算法，用 GAE 估计逐 token 优势 | [L09](./lectures/lecture-09.md) |
 | Prefill | 预填充阶段 | 一次性并行处理整个 prompt 并写入 KV cache，偏算力受限 | [L02](./lectures/lecture-02.md) |
@@ -174,6 +179,7 @@ title: 术语表
 | Saturation | 饱和 | 模型分数接近基准上限、失去区分度的状态 | [L13](./lectures/lecture-13.md) |
 | Search-R1 | — | 用强化学习（PPO / GRPO）训练 LLM 在推理中多轮调用搜索引擎的方法 | [L03](./lectures/lecture-03.md) |
 | Self-Consistency（SC） | 自洽性 | 采样多条 CoT 推理路径，选最一致的最终答案 | [L01](./lectures/lecture-01.md) |
+| Self-enhancement bias | 自我偏好 | LM 评审偏爱自己或同家族模型风格的回答 | [L15](./lectures/lecture-15.md) |
 | Self-evolving curriculum | 自进化课程 | 从模型失败的尝试中生成新训练任务，随模型进步调整任务池（WebRL） | [L12](./lectures/lecture-12.md) |
 | Self-RAG | 自我反思式 RAG | 训练模型按需检索，并对检索段落和生成片段做相关性、支持度等自我评判 | [L03](./lectures/lecture-03.md) |
 | Semantic memory | 语义记忆 | 存储知识的记忆；写入常由 LLM 对事件做推理得到 | [L01](./lectures/lecture-01.md) |
